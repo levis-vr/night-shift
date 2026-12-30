@@ -1,48 +1,74 @@
-# Ночная смена
+# Night Shift
 
-Детективная игра на русском языке для одного игрока. Восемь глав, бумажная загадка и письмо в финале. Можно пройти готовую историю или подготовить свою версию в подарок.
+Night Shift is a single-player detective game in Russian. Solve a paper puzzle, investigate a mystery across eight chapters, and open a letter at the end. Play the included story as it is, or turn it into a gift with a personal letter and an optional video.
 
-## Сыграть на компьютере
+**Language** — The game, setup prompts, and printable clues are in Russian. This guide is in English.
 
-1. Установи [Node.js](https://nodejs.org/) версии 24 или новее. На GitHub нажми **Code → Download ZIP** и распакуй архив.
-2. Открой терминал в папке с файлом `package.json`. Выполни по очереди
+## Play on your computer
+
+1. Install [Node.js](https://nodejs.org/) 24 or later. [Download the game](https://github.com/levis-vr/night-shift/archive/refs/heads/main.zip) and extract the ZIP.
+2. Open a terminal in the folder containing `package.json` and run these commands in order.
 
    ```sh
    npm ci
    npm start
    ```
 
-3. Дождись строки «Игра» и открой указанный адрес в браузере на этом компьютере. Оставь терминал открытым.
-4. Терминал покажет путь к паролю в `password.txt` и ссылку на три листа в `paper.html`. Открой их в отдельной вкладке или распечатай на A4 в масштабе 100 %. Для входа нужен пароль. Пятизначный код из бумажной загадки понадобится отдельно. Используй листы от той же партии.
+3. Keep the terminal open. When you see **Игра** (Game), open the address next to it in a browser on the same computer.
+4. Open the `password.txt` file listed in the terminal and use the password to sign in.
+5. Follow the terminal link to `paper.html`. Open the three sheets in another tab or print them on A4 paper at 100% scale. Solve the puzzle to get a separate five-digit code. Each game has its own sheets, so use the set from your current game.
 
-Чтобы сделать перерыв, сохрани игру, выйди и нажми Ctrl+C в терминале. Следующий `npm start` продолжит эту партию. Если порт занят, попробуй `npm start -- --port 8896`.
+To take a break, save and exit the game, then press **Ctrl+C** in the terminal. Run `npm start` again to resume. If the port is busy, try `npm start -- --port 8896`.
 
-## Сделать подарок
+## Make it a gift
 
-После установки зависимостей подготовь письмо в формате TXT (UTF-8, до 12 000 символов). По желанию добавь видео MP4 с поддерживаемыми браузером кодеками, например H.264 и AAC.
+After running `npm ci`, save your letter as a UTF-8 `.txt` file of up to 12,000 characters. You can also prepare an MP4 video using codecs the player's browser supports, such as H.264 video and AAC audio.
+
+Run the setup wizard, then start a new game.
 
 ```sh
 npm run setup
 npm start -- --new
 ```
 
-Мастер спросит имя игрока, подпись организатора, контакт для сверки на бумаге и в финале, пути к письму и видео. Указывай пути к файлам на компьютере. Enter выбирает стандартный вариант, в том числе игру без видео. Ролик появится под письмом и запускается вручную.
+The wizard asks for these items in order.
 
-Передай игроку новые листы и пароль. Играть нужно на том же компьютере. Старые партии сохранят свои настройки. Чтобы вернуться к одной из них, подставь название её папки вместо `game-XXXXXX` в команду `npm start -- --resume game-XXXXXX`.
+1. The player's name as it should appear on the printed sheets.
+2. The name to sign the invitation with.
+3. The contact the player will compare on the printed card and in the finale.
+4. The path to your letter on this computer.
+5. The path to your optional video.
 
-## Личные данные
+Press **Enter** at any prompt to use the default. Leave the video path blank to skip it. If you include a video, the player can start it manually below the letter.
 
-Игра работает на 127.0.0.1. Установка пакетов требует интернета. Не открывай сервер в интернет. Человек с доступом к файлам компьютера может прочитать письмо и посмотреть ответы.
+Give the player the new sheets and password. They’ll need to play on the computer running the game. Earlier games keep their own settings. To resume one, replace `game-XXXXXX` with its folder name under `.work/demo/`.
 
-Настройки хранятся в `personalization.local.json`, видео в `personal-assets/`, партии и материалы сборки в `.work/` и `private/`. Они исключены из Git, но попадут в обычный архив всей папки. Для передачи исходников используй чистую загрузку с GitHub. Чтобы удалить все местные партии и настройки, останови игру и удали эти четыре объекта. Исходные письмо и видео за пределами проекта останутся на месте.
+```sh
+npm start -- --resume game-XXXXXX
+```
 
-## Для разработки
+## Privacy and local files
 
-`src/` содержит интерфейс и логику игры, `scripts/` собирает игру и бумажные листы, `server/` обслуживает локальную партию. В исходниках и тестах встречаются спойлеры.
+Installing dependencies requires an internet connection. The game runs locally on `127.0.0.1`. Keep the server off the public internet. Anyone with access to the project files can read the letter and look up puzzle solutions.
+
+| Location | Contents |
+| --- | --- |
+| `personalization.local.json` | Gift settings and letter text |
+| `personal-assets/` | Local video files |
+| `.work/` | Saved games, passwords, printable sheets, and build files |
+| `private/` | Private files generated during the build |
+
+Git ignores these paths, but zipping the entire project folder can include them. **Share a fresh download from GitHub** to keep your personal files private.
+
+To remove all local games and settings, stop the server and delete the four items listed above. Original letters and videos stored outside the project folder will remain untouched.
+
+## Development
+
+The interface and game logic live in `src/`. The tools in `scripts/` build the game and printable sheets. The local server lives in `server/`. Source files and tests contain spoilers.
 
 ```sh
 node start.mjs --new --check
 npm test
 ```
 
-Первая команда создаёт новую партию и проверяет комплект без открытия порта. Для интеграционных тестов задай переменной окружения `TEST_DEMO_GAMES` путь к папке `.work/demo/game-XXXXXX/runtime/games` созданной партии.
+The first command creates a new game and checks its materials without opening a network port. To include integration tests, set the `TEST_DEMO_GAMES` environment variable to the new game's `.work/demo/game-XXXXXX/runtime/games` directory before running `npm test`.
