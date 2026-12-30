@@ -1,0 +1,9 @@
+body.archive-ui #app #main.cargo-scene{position:fixed;inset:0;display:block;padding:0;margin:0;width:100%;height:100%;max-width:none;overflow:auto;isolation:isolate;background:#15191a;color:#fff4d8;z-index:5}
+#main.cargo-scene #cargo-host{display:block;position:absolute;inset:0;isolation:isolate;outline:none;overflow:auto}
+#main.cargo-scene nav[slot]{display:flex;align-items:center;gap:12px;line-height:1;letter-spacing:normal;flex-wrap:wrap}
+#main.cargo-scene nav[slot] button{appearance:none;display:inline-flex;align-items:center;justify-content:center;position:static;min-height:29px;height:auto;min-width:0;width:auto;margin:0;padding:0;white-space:nowrap;color:#ffe4ae;letter-spacing:normal;text-transform:none;font:500 14px/1.2 -apple-system,"Helvetica Neue",Arial,sans-serif;background:none;border:0;box-shadow:none;cursor:pointer}
+#main.cargo-scene nav[slot] button:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+#main.cargo-scene nav[slot] button:focus-visible{outline:2px solid #fff4bd;outline-offset:3px}
+#main.cargo-scene .cargo-prior{max-width:680px;padding:clamp(20px,4vw,48px);margin:12vh auto;border:1px solid #987f5b;background:#242525;color:#fff0d6;font:21px/1.55 Georgia,serif}
+#main.cargo-scene .cargo-prior h1{font:36px/1.2 Georgia,serif;color:#ffda8b;margin:32px 0 16px}
+#main.cargo-scene .cargo-prior p{margin:1em 0}

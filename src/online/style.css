@@ -1,0 +1,41 @@
+.online-layer{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:#211b17c9}.online-layer[hidden]{display:none}.online-pane,.online-shell{box-sizing:border-box;width:min(540px,100%);padding:34px;background:#eee5ce;color:#30291f;border:1px solid #ac9870;box-shadow:0 12px 50px #0005;font:18px/1.6 Georgia,serif}.online-pane p{margin:0}.online-pane h1,.online-shell h1{font:26px/1.3 Georgia,serif;margin:0 0 20px}.online-shell{margin:6vh auto;min-height:200px}.online-pane form,.online-shell form{display:grid;gap:18px}.online-pane label,.online-shell label{display:grid;gap:6px;font:15px/1.5 system-ui}.online-pane input,.online-shell input{box-sizing:border-box;width:100%;min-height:46px;padding:10px;font:17px system-ui;border:1px solid #ab9874;background:#fffcf3;color:#211b17}.online-pane button,.online-shell button{padding:11px 18px;min-height:42px;border:1px solid #8d7753;background:#e4d5b5;color:#30291f;cursor:pointer;font:16px system-ui}.online-pane button:disabled,.online-shell button:disabled{opacity:.6}.online-notice{position:fixed;z-index:60;bottom:22px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 40px);padding:14px 24px;background:#eee5ce;border:1px solid #ab9874;color:#30291f;font:16px/1.5 system-ui}.online-notice[hidden]{display:none}.online-draft{display:grid;gap:5px;font:13px/1.4 system-ui;color:#ebdfc8}.online-draft textarea{min-height:72px;max-height:140px;resize:vertical;width:100%;box-sizing:border-box;padding:9px;color:#30291f;background:#f1e8d3;border:1px solid #ac9870;font:15px/1.5 system-ui}body.online-page{margin:0;padding:1px 18px;min-height:100vh;background:#33281e;color:#30291f}@media(max-width:600px){.online-pane,.online-shell{padding:24px}}
+/* The public invitation screen is the first seasonal screen, before auth. */
+.holiday-public-entry{--sans:system-ui}
+.public-entry-lights{width:min(540px,100%);margin:12px auto 0}
+.holiday-public-entry .online-shell{margin:10px auto 24px}
+.holiday-public-entry .online-shell p{margin:0 0 18px}
+.holiday-public-entry #card-login p:empty{display:none}
+.holiday-public-entry .online-shell button[type=submit]{min-height:44px}
+@media(max-width:600px){.public-entry-lights{margin-top:4px}.holiday-public-entry .online-shell{padding:22px 20px;margin-top:6px}.holiday-public-entry .online-shell h1{font-size:24px;line-height:1.3;margin-bottom:14px}.holiday-public-entry .online-shell form{gap:14px}}
+/* Shared player authentication; phrase values stay in this form's RAM only. */
+.player-login-form .login-phrase{box-sizing:border-box;width:100%;min-height:96px;max-height:208px;resize:vertical;padding:10px;border:1px solid #ab9874;background:#fffcf3;color:#211b17;font:17px/1.5 system-ui;overflow-wrap:normal;word-break:normal;white-space:pre-wrap}
+.player-login-form .login-phrase[data-masked=true]{-webkit-text-security:disc}
+.player-login-form .login-phrase[data-masked=false]{-webkit-text-security:none}
+.player-login-form .login-format,.player-login-form .login-feedback{margin:0;font:14px/1.5 system-ui;overflow-wrap:anywhere}
+.player-login-form .login-feedback:empty{display:none}
+.player-login-form .login-reveal{justify-self:start;min-height:44px;padding:8px 12px}
+.player-login-form button[type=submit]{min-height:44px}
+.player-login-form input:focus-visible,.player-login-form textarea:focus-visible,.player-login-form button:focus-visible{outline:2px solid #4c614d;outline-offset:3px}
+.online-pane{max-height:calc(100dvh - 32px);overflow:auto}
+@media(max-width:600px){.online-layer{padding:16px}.online-pane{padding:22px 20px}.player-login-form{gap:12px!important}}
+/* U2 public access and in-tab reauthentication: quiet, native password form. */
+body.password-page{box-sizing:border-box;min-height:100svh;margin:0;padding:24px;display:grid;place-items:center;background-color:#111210;background-image:radial-gradient(ellipse at 50% 38%,#292b242e,transparent 68%),repeating-linear-gradient(96deg,#ffffff02 0 1px,transparent 1px 5px);color:#d7d5cb}
+.password-page .online-shell,.password-layer .online-pane{box-sizing:border-box;width:min(360px,100%);margin:0;min-height:0;padding:20px 0;border:0;box-shadow:none;background:transparent;color:#d7d5cb;font:16px/1.5 system-ui}
+.password-layer{background-color:#111210;background-image:radial-gradient(ellipse at 50% 38%,#292b242e,transparent 68%),repeating-linear-gradient(96deg,#ffffff02 0 1px,transparent 1px 5px)}
+.password-form{gap:14px!important}
+.password-form input{border:1px solid #74776a!important;border-radius:4px;background:#1e211b!important;color:#f2f0e8!important;font:17px/1.4 system-ui!important;min-height:48px!important}
+.password-form button{min-height:46px!important;border:1px solid #85806a!important;border-radius:4px;background:#37392d!important;color:#f0ede2!important;font:16px/1.4 system-ui!important}
+.password-form .login-reveal{border-color:transparent!important;background:transparent!important;justify-self:start;padding:6px 0!important;color:#b8bca9!important;text-align:left}
+.password-form .login-feedback{color:#d2c7ad;line-height:1.5}
+.password-form input:focus-visible,.password-form button:focus-visible{outline:2px solid #d1cba2;outline-offset:3px}
+.password-revealing{background:#211e15}
+@media(max-height:520px){body.password-page{display:block;padding:12px 24px}.password-page .online-shell{margin:auto}.password-layer{place-items:start center;padding:12px 24px}.password-layer .online-pane{max-height:calc(100dvh - 24px);padding:0}}
+/* Small, separate controls for audio and session management. */
+.player-controls{display:flex;gap:5px}
+.player-controls .utility-button{min-height:44px}
+body.password-page.with-password-lights{position:relative;padding-top:calc(var(--holiday-rail-height,80px) + 22px)}
+@media (max-height: 520px){body.password-page.with-password-lights{padding-top:calc(var(--holiday-rail-height,80px) + 15px)}}
+.archive-boot{border-inline-start:1px solid #776b4d;padding:4px 0 4px 16px;font:15px/1.6 ui-monospace,Menlo,monospace}
+.archive-boot h1{font:600 14px/1.45 system-ui;letter-spacing:.06em;text-transform:uppercase;color:#e2cc9d;margin:0 0 16px}
+.archive-boot p{margin:0 0 5px}
+.archive-boot-status{color:#b9c7ac;min-height:1.6em}

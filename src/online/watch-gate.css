@@ -1,0 +1,141 @@
+/* The courtyard is painted before the session check. All controls remain native. */
+body.watch-gate.password-page {
+ --watch-type:Georgia,"Times New Roman",serif;
+ --watch-honey:#efc888;
+ isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr);
+ justify-items:start; align-items:center;
+ min-height:100vh; min-height:100svh;
+ padding:clamp(78px,11vh,148px) 7.8% clamp(28px,3.4vh,74px);
+ background:#060f1b; color:#fff3db;
+}
+.watch-backdrop,.watch-backdrop>* {position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.watch-backdrop {z-index:-1}
+.watch-yard {
+ background:var(--nw-courtyard,none) 64% 48% / var(--yard-w,cover) no-repeat;
+ transform-origin:var(--yard-x,75%) var(--yard-y,48%);
+}
+.watch-yard::before,.watch-yard::after,.watch-snow,.watch-snow::after {content:"";position:absolute;inset:0}
+.watch-yard::before {
+ background:radial-gradient(ellipse calc(.052 * var(--yard-w,100vw)) calc(.079 * var(--yard-h,100vh)) at var(--yard-x) var(--yard-y),#ffd18752,transparent),
+ radial-gradient(ellipse calc(.123 * var(--yard-w,100vw)) calc(.22 * var(--yard-h,100vh)) at var(--yard-x) var(--yard-y),#ffab393e,transparent);
+ mix-blend-mode:screen;animation:watch-lamp 5s ease-in-out infinite alternate;
+}
+@keyframes watch-lamp{from{opacity:.42}to{opacity:.95}}
+.watch-yard::after{background:linear-gradient(90deg,#040910ad,#040a137d 29%,transparent 55%),linear-gradient(0deg,#02091466,transparent 23%,transparent 89%,#0004)}
+.watch-snow{mask-image:linear-gradient(107deg,transparent 25%,#000 53%);overflow:hidden}
+.watch-snow::after{
+ inset:-290px -120px 0;opacity:.72;
+ background:
+ radial-gradient(1.6px 1.8px at 6% 38%,#fff,transparent),
+ radial-gradient(1px 1px at 67% 12%,#fff,transparent),
+ radial-gradient(1.1px 1.3px at 51% 79%,#e0e9fa,transparent),
+ radial-gradient(1.9px 2px at 88% 55%,#cde3ffa1,transparent),
+ radial-gradient(1px 1.2px at 23% 98%,white,transparent);
+ background-size:327px 285px;animation:watch-snow 14s linear infinite;
+}
+@keyframes watch-snow {from{transform:translate(32px,-2px)}to{transform:translate(-29px,283px)}}
+.watch-indoors{background:linear-gradient(#110a0b35,transparent 39%,#180a0457),var(--nw-study,none) 57% center/cover no-repeat;opacity:0}
+.watch-gate:has(.archive-home .home-actions):not([data-watch-opening]) .watch-indoors,
+.watch-gate:is([data-watch-opening=prepare],[data-watch-opening=ready]) .watch-indoors{opacity:1}
+.watch-gate:has(.archive-home .home-actions):not([data-watch-opening]) .watch-yard{visibility:hidden}
+.watch-gate:has(.archive-home .home-actions) .watch-snow,.watch-gate[data-watch-opening] .watch-snow{display:none}
+.watch-gate.watch-rest *,.watch-gate.watch-rest *::before,.watch-gate.watch-rest *::after,
+.watch-gate:has(.archive-home .home-actions) .watch-yard::before{animation-play-state:paused!important}
+.watch-gate[data-watch-opening] .watch-yard{transform:scale(2.85);transition:transform 2.45s cubic-bezier(.57,.05,.22,.98)}
+.watch-gate[data-watch-opening] .watch-indoors{transition:opacity 1.14s ease,transform 1.95s ease}
+.watch-gate[data-watch-opening=access] .watch-indoors{transform:scale(1.13)}
+.watch-gate[data-watch-opening] :is(#launcher,.holiday-rail){visibility:hidden}
+.watch-gate .archive-opening.online-layer{background:radial-gradient(ellipse,#110b05a1,#090c1285);overflow:auto}
+.watch-gate .archive-opening .online-pane {border:0;box-shadow:none;background:transparent;padding:16px 0;width:min(760px,100%);text-align:center;text-shadow:0 2px 6px #000,0 1px 24px #100703}
+.watch-gate .archive-opening .archive-boot{border:0;padding:16px 0}
+.watch-gate .archive-opening .archive-boot::before,.watch-gate .archive-opening .archive-boot::after{content:"";display:block;width:77%;height:1px;margin:20px auto;background:linear-gradient(90deg,transparent,#ffd699,transparent)}
+.watch-gate .archive-opening .archive-boot h1{font:600 12px/1.35 var(--sans);text-transform:uppercase;letter-spacing:.2em;color:#ffda99}
+.watch-gate .archive-opening .archive-boot-status{display:block;min-height:0;color:#fff4db;font:400 clamp(24px,3.7vw,46px)/1.15 var(--watch-type);text-wrap:balance}
+.watch-gate .archive-boot-cursor{display:none}
+.watch-gate #launcher:not(.archive-home){margin:0;display:block;padding:0;width:clamp(242px,29vw,372px);max-width:100%;max-height:none;box-shadow:none;border:0;background:none;color:#fff3db;text-shadow:0 2px 18px #020508}
+.watch-title div{display:flex;align-items:center;gap:12px;letter-spacing:.18em;text-transform:uppercase;font:600 clamp(10px,1.08vw,13px)/1.4 var(--sans);color:var(--watch-honey)}
+.watch-title svg{width:28px;height:28px;flex-shrink:0}
+.watch-gate #launcher .watch-title h1{font:normal clamp(57px,7.6vw,101px)/.93 var(--watch-type);letter-spacing:-.043em;margin:16px 0 30px}
+.watch-title span{display:block}
+.watch-gate #card-login{display:grid;grid-template-columns:1fr 48px;align-items:end;gap:0!important}
+.watch-gate #card-login label{grid-area:1/1/2/3;gap:8px;font:500 14px/1.4 var(--sans)}
+.watch-gate #card-login input{
+ background:rgba(7,14,24,.87)!important;border-color:#dfc5a18a!important;border-radius:4px;
+ box-shadow:0 2px 9px #0003,inset 0 1px 5px #0005;
+ font:17px/1 var(--sans)!important;color:#fff3df!important;letter-spacing:.2em;padding:0 52px 0 14px;
+}
+.watch-gate #card-login input[type=text]{letter-spacing:.02em}
+.watch-gate #card-login input::-webkit-credentials-auto-fill-button{margin-right:1px}
+.watch-gate #card-login input:focus{border-color:#ffda99!important}
+.watch-gate #card-login .login-reveal{
+ grid-area:1/2/2/3;z-index:1;position:relative;display:block;
+ font-size:0!important;line-height:0!important;width:48px;height:48px;padding:0!important;border:0!important;
+ color:#f0d7af!important;
+}
+/* The accessible label stays in the button. Center both strokes against the whole hit area. */
+.watch-gate #card-login .login-reveal::before,
+.watch-gate #card-login .login-reveal[aria-pressed=true]::after{
+ content:"";position:absolute;inset:0;margin:auto;pointer-events:none;
+}
+.watch-gate #card-login .login-reveal::before{
+ width:22px;height:22px;
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f0d7af' stroke-width='1.5'%3E%3Cpath d='M1 12Q12 -3 23 12Q12 27 1 12Z'/%3E%3Ccircle cx='12' cy='12' r='3.1'/%3E%3C/svg%3E");
+}
+.watch-gate #card-login .login-reveal[aria-pressed=true]::after{height:1.6px;width:23px;background:currentColor;transform:rotate(45deg);box-shadow:0 -1px 0 #140e09}
+.watch-gate #card-login button[type=submit],.watch-gate #launcher .home-primary{
+ display:flex;align-items:center;justify-content:center;gap:13px;
+ border-radius:4px;position:relative;
+ font:bold 16px/1.25 var(--watch-type)!important;letter-spacing:.025em;
+ background:linear-gradient(105deg,#d9aa67,#f5d399 48%,#e0ad68)!important;
+ color:#35210d!important;box-shadow:inset 0 0 0 1px #f7dc9f,0 3px 17px #1009006b;
+}
+.watch-gate #card-login button[type=submit]{grid-column:1/-1;width:100%;height:48px;margin-top:12px}
+.watch-gate #card-login button[type=submit]::after,.watch-gate #launcher .home-primary::after{content:"";position:absolute;inset:3px;border:1px solid #7549154a;border-radius:1px;pointer-events:none}
+.watch-gate #card-login button[type=submit]:hover,.watch-gate #launcher .home-primary:hover{filter:brightness(1.08)}
+.watch-gate #card-login button svg{width:24px;height:16px;transition:transform .35s}
+.watch-gate #card-login button:hover svg{transform:translateX(5px)}
+.watch-gate #card-login .login-feedback{grid-column:1/-1;color:#ffe4c1;margin:14px 0 0;font:500 15px/1.46 var(--sans);text-shadow:0 1px 3px #000}
+.watch-gate #card-login .login-feedback:empty{display:none}
+.watch-gate #launcher.archive-home{
+ --archive-muted:#e4d7c6;justify-self:center;gap:13px;
+ width:min(464px,100%);margin:0;padding:clamp(21px,3vw,34px);
+ background:linear-gradient(140deg,#201813f7,#150e0bf2);border:1px solid #c0985fa3;border-top:2px solid #e8bc78;
+ box-shadow:0 17px 58px #0e0509b3,inset 0 0 0 5px #ffffff04;color:#fff3db;
+}
+.watch-gate #launcher.archive-home:not(:has(.home-actions,.home-status:not(:empty))){visibility:hidden}
+.watch-gate #launcher.archive-home:has(.home-status:only-of-type):not(:has(.home-actions,button)){animation:nw-wait .2s .4s backwards}
+@keyframes nw-wait{from{opacity:0}to{opacity:1}}
+.watch-gate #launcher.archive-home h1{font:400 clamp(25px,3.2vw,37px)/1.12 var(--watch-type);text-align:center;color:#fff1d2;margin-bottom:5px}
+.watch-gate #launcher.archive-home button:not(.home-primary,.home-danger){background:#34251c;border-color:#c49c676b;color:#f8e9d1}
+.watch-gate #launcher.archive-home button:not(.home-primary,.home-danger):hover{background:#473327}
+.watch-gate #launcher .home-runs ul{max-height:min(37vh,325px);overflow:auto;overscroll-behavior:contain;padding:5px}
+.watch-gate #launcher .home-runs button[data-menu-action=select-run]{text-align:left}
+.watch-gate #launcher.archive-home dialog{background:#211811;border:1px solid #af8d62;color:#fff1da}
+.watch-gate #launcher.archive-home dialog h2{color:#ffdc9d}
+.watch-gate .amber-wall-wash{background:none;--wall-strength:.24}
+@media(min-width:556px) and (max-aspect-ratio:6/5) {
+ .watch-yard{background-position:72% 48%}
+ .watch-yard::after{background:linear-gradient(90deg,#040910e6,#040a1396 39%,transparent 68%)}
+}
+@media(max-width:555px){
+ body.watch-gate.password-page{align-items:end;padding:84px 8% max(34px,env(safe-area-inset-bottom))}
+ .watch-gate #launcher:not(.archive-home){width:100%}
+ .watch-gate .watch-title div{font-size:10px;gap:8px}
+ .watch-gate #launcher .watch-title h1{font-size:clamp(36px,10.5vw,54px);line-height:1.03;margin:7px 0 24px}
+ .watch-title span{display:inline}
+ .watch-yard{background-position:82% top}
+ .watch-yard::before{opacity:.68}
+ .watch-yard::after{background:linear-gradient(transparent 25%,#060f1e15 36%,#050e1dd9 60%,#050d19 78%)}
+ .watch-snow{mask-image:linear-gradient(#000 39%,transparent 65%)}
+ .watch-indoors{background-position:68% 50%}
+ .watch-gate #card-login .login-feedback{padding:9px 12px;background:#0a101de8;border-left:2px solid #e8bd7a}
+ .watch-gate #launcher.archive-home{align-self:center}
+}
+@media(max-height:500px){
+ .watch-gate #launcher .watch-title h1{margin:9px 0 14px;font-size:clamp(34px,7vw,55px)}
+ .watch-gate .watch-yard::after{background:linear-gradient(90deg,#060e1de8,transparent)}
+}
+@media(prefers-reduced-motion:reduce){
+ .watch-gate .watch-yard::before,.watch-gate .watch-snow,.watch-gate .watch-snow::after,.watch-gate #card-login svg{animation:none;transition:none}
+ .watch-gate .watch-snow{display:none}
+}

@@ -1,0 +1,56 @@
+/* Paper margin notes describe the current attempt, never the solution. */
+.case-guidance{margin:16px 24px 22px;padding:10px 0 10px 16px;border-left:2px solid #a38b60;color:#413b2f;max-width:1080px}
+.case-guidance p{margin:0;font:16px/1.6 var(--serif)}
+.case-guidance p+p{margin-top:7px}
+.case-guidance p>span{display:inline-block;margin-right:9px;font:11px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:#796c51}
+.case-guidance .case-known{font:13px/1.6 var(--sans);color:#625a49}
+.supply-workspace>.case-guidance{margin:16px 0 18px}
+.supply-rule-desk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}
+.supply-root-pane{min-width:0;padding:0 0 24px}
+.supply-rule-desk .root-step>h3{margin-top:0}
+.supply-rule-desk .root-candidates{grid-template-columns:1fr}
+.supply-rule-desk .root-candidates .choice{min-height:66px;padding:10px 12px}
+.supply-rule-desk .root-candidates .fp{font-size:12px;overflow-wrap:anywhere}
+.supply-rule-desk .root-mode{display:flex;gap:10px;flex-wrap:wrap}
+.supply-rule-desk .root-mode button{min-height:40px;padding:9px 12px;font-size:13px}
+.supply-rule-desk .supply-reading{padding:0;border:0;font:16px/1.7 var(--serif)}
+.supply-rule-desk .supply-reading h3{margin-top:0}
+.supply-rule-desk .authority-folder{margin-top:22px;font:13px/1.7 var(--sans)}
+.supply-navigation{gap:8px 14px;padding-bottom:12px;border-bottom:1px solid #c8b895}
+.supply-navigation button{background:transparent;border-color:transparent;padding:6px 0;min-height:34px;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.supply-navigation button:hover{background:transparent;color:#70472b}
+details.authority-summary{padding:12px 16px;margin:22px 0;font-size:13px}
+.authority-summary>summary{cursor:pointer;font-weight:600}
+.authority-summary>div{padding-top:14px}
+.feedback-context,.signature-context{display:block;margin-top:9px;font:14px/1.6 var(--serif);color:#554d3e;max-width:760px}
+.help-current-draft{padding:14px 16px;margin:16px 0 22px;background:#e9dfc8;border-left:2px solid #a08b62}
+.help-current-draft p{font:16px/1.6 var(--serif);overflow-wrap:anywhere;margin:8px 0}
+.help-current-draft small{font-size:12px;line-height:1.6}
+.desk-object-progress{position:absolute;right:18px;bottom:19px;max-width:61%;font:11px/1.5 var(--sans);color:#66573f;border-bottom:1px solid #b6a47d;padding-bottom:3px}
+.desk-filed button span{max-width:55%;text-align:right;line-height:1.5}
+.desk-chapter-caption{position:absolute;right:20px;bottom:18px;color:#e4d2af;font:11px/1.5 var(--sans);max-width:52%;text-align:right;pointer-events:none}
+.desk-room.is-personal{grid-template-columns:1fr;max-width:1030px;grid-template-rows:auto auto auto}
+.is-personal .desk-voice{max-height:none;align-items:center;text-align:center;grid-row:2;margin:10px auto 6px;max-width:540px}
+.is-personal .desk-voice>img,.is-personal .desk-reply,.is-personal .desk-talk .message-author{display:none}
+.is-personal .desk-line{margin-bottom:8px}.is-personal .desk-talk{padding:0}
+.is-personal .desk-line p{font-size:22px;line-height:1.7}
+.is-personal .desk-surface{grid-row:3;min-height:330px;margin:0 70px 35px}
+.is-personal .desk-personal{top:75px;left:23%;width:54%;min-height:175px;padding-top:48px}
+.is-personal .desk-filed{position:static;margin-top:28px}
+.scene-letter{background:radial-gradient(ellipse at 50% 10%,#6c5943,#2b241c)}
+.scene-letter>.attachment-panel{max-width:900px;margin-inline:auto}
+.scene-letter .personal-letter{max-width:760px;margin:auto;padding:42px 38px 50px}
+.scene-letter .letter-text{font-size:21px;line-height:1.9;margin-top:30px}
+.scene-letter .demo-note{padding:12px 16px;border:1px solid #b5a17a;font:13px/1.7 var(--sans);background:#ede3cd}
+details.delivery{margin-top:52px;padding:20px 0;border-top:1px solid #bba985;background:transparent}
+details.delivery>summary{font:18px/1.6 var(--serif);cursor:pointer}
+.delivery-body{padding-top:24px}
+.delivery .demo-delivery{font:13px/1.7 var(--sans);color:#705c40}
+.final-state{margin-top:30px;padding-top:24px}
+@media(max-width:1000px){.supply-rule-desk{grid-template-columns:1fr;gap:24px}.supply-rule-desk .root-candidates{grid-template-columns:repeat(3,minmax(0,1fr))}.is-personal .desk-surface{margin-inline:20px}}
+@media(max-width:650px){.case-guidance{margin:14px 16px;padding-left:12px}.supply-rule-desk .root-candidates{grid-template-columns:1fr}.scene-letter .personal-letter{padding:28px 20px}.scene-letter .letter-text{font-size:19px}.is-personal .desk-surface{margin:0;min-height:310px}.is-personal .desk-personal{left:14%;width:72%}.desk-object-progress{font-size:10px;max-width:58%}}
+
+.is-personal .desk-filed{position:absolute;bottom:14px;left:14px;right:14px;margin:0}
+
+/* The transparent orders wrapper must never cover the saved note. */
+.desk-orders{pointer-events:none}.desk-orders>.desk-object{pointer-events:auto}

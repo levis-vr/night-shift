@@ -1,0 +1,96 @@
+/* This skin is loaded only for FIELD_PROOF_REVISION. */
+.page[data-field-kit]{
+ --ink:#242d2a;--evergreen:#24463f;--seal:#90402e;--pencil:#25485d;--rule:#89998a;
+ font:11.5pt/1.36 "PT Serif",Georgia,serif;color:var(--ink);
+ background-color:#fffcf4;background-image:/*fiber*/;background-size:35mm 35mm;background-blend-mode:multiply;
+ padding:13mm 16.5mm 20mm;display:flex;flex-direction:column;
+}
+[data-field-kit]>*{flex:none}
+[data-field-kit] p{margin:0 0 2mm;font-size:inherit;line-height:inherit}
+[data-field-kit] :where(h1,h2,h3){color:var(--evergreen)}
+[data-field-kit] h3,[data-field-kit] caption{font:700 14pt/1.18 "PT Serif",Georgia,serif;color:var(--evergreen);margin:0 0 2mm}
+[data-field-kit] footer{display:flex;align-items:center;justify-content:center;gap:3mm;
+ position:absolute;bottom:9mm;left:16.5mm;right:16.5mm;color:#4b5c53;white-space:nowrap;
+ font:10pt/1.2 "PT Sans",Arial,sans-serif;letter-spacing:.15mm;border:0;padding:0}
+[data-field-kit] footer:before,[data-field-kit] footer:after{content:"";flex:1;background:#899285;height:.25mm}
+[data-field-kit] .ice{width:4.7mm;height:4.7mm;color:var(--seal)}
+[data-field-kit] .winter-head{width:66mm;display:block}
+[data-field-kit] header{display:flex;align-items:center;position:relative}
+[data-field-kit] .ledger-top{justify-content:space-between;border-bottom:.48mm solid var(--evergreen);margin-bottom:3mm;padding-bottom:1.75mm}
+[data-field-kit] .paper-eyebrow{font:700 9pt/1.12 "PT Sans",Arial,sans-serif;letter-spacing:.24mm;color:var(--seal);margin:0 0 1.8mm}
+[data-field-kit] .ledger-top h1{font:700 23pt/1.2 "PT Serif",Georgia,serif;letter-spacing:-.14mm;margin:0}
+[data-field-kit] table{font:11.4pt/1.18 "PT Sans",Arial,sans-serif;font-variant-numeric:tabular-nums}
+[data-field-kit] table :is(td,th){border-bottom:.2mm solid #aeb6a6;padding:1.15mm 2mm;vertical-align:middle}
+[data-field-kit] thead th{color:#243b35;font-weight:700;background:#e4e9de;border-top:.33mm solid #52695f;border-bottom:.25mm solid #6d8075}
+[data-field-kit] .ruled{flex:1;min-height:17mm;display:flex;flex-direction:column;margin:0 0 1.8mm}
+[data-field-kit] .ruled span{flex:1;border-bottom:.22mm solid #a0ac9f}
+[data-field-kit] .orders span,.instruction span{white-space:nowrap}
+/* Letter and the dispatch slip. */
+[data-field-kit=invitation]{padding-top:11.5mm}
+.personal-invite header{gap:4mm;margin-bottom:3mm}
+.personal-invite .winter-head{width:75mm;margin-left:auto}
+.personal-invite h2{color:var(--evergreen);font:700 30pt/1.24 "Snell Roundhand","PT Serif",Georgia,serif;margin:1mm 0 0}
+.field-seal{width:23mm;color:#90402e;transform:rotate(-11deg)}
+.personal-invite p{font-size:12pt}
+.personal-invite .sign-off{display:flex;align-items:center;justify-content:space-between;gap:10mm;margin:3.3mm 0 4.5mm}
+.sign-off .sprig{width:37mm;transform:rotate(-4deg);margin-left:1mm}
+.sign-off .paper-sender{text-align:right;font:italic 11.6pt/1.32 "PT Serif",Georgia,serif;color:#703525;max-width:122mm;margin:0}
+[data-field-kit] .inventory{border-top:.65mm double #61746a;display:flex;flex:auto;flex-direction:column}
+.inventory h3{margin:4mm 0 2mm;font-size:17pt}
+.inventory .messenger-note{
+ margin:1.7mm 1mm 4.4mm;padding:4mm 4.5mm 4mm 7mm;position:relative;
+ display:flex;align-items:center;justify-content:space-between;transform:rotate(-.7deg);
+ border:solid #d2c097;border-width:.18mm .35mm .42mm .18mm;
+ background:repeating-linear-gradient(0deg,#f6ebcf 0,#f6ebcf 7.95mm,#d9ceb2 7.95mm,#d9ceb2 8.15mm) 0 -3.2mm;
+ box-shadow:.5mm .7mm 0 #e7deca
+}
+.messenger-note:before{content:"";position:absolute;inset:0 auto 0 4mm;width:.24mm;background:#bc8574}
+.messenger-note:after{content:"";position:absolute;width:0;height:0;border-left:5mm solid #dcc59a;border-top:5mm solid #fffcf4;top:-.3mm;right:-.45mm}
+.messenger-note p{font:15pt/8.15mm Noteworthy,"Bradley Hand",cursive;white-space:nowrap;margin:0;color:#1c4051}
+.messenger-note p:nth-child(2){padding-left:.8mm}
+.messenger-note p:nth-child(3){padding-left:.3mm}
+.messenger-note p:nth-child(4){padding-left:1.2mm}
+.candle-sketch{width:22.3mm;margin-right:2mm;transform:rotate(3deg)}
+.inventory table.candles{table-layout:fixed;margin:1mm 0 3mm}
+.inventory table.candles :is(th,td){text-align:center;padding:1.9mm 0;border-right:.22mm solid #9fa998}
+.inventory table.candles :last-child:is(th,td){border-right:0}
+.inventory table.candles td{height:15.5mm;vertical-align:bottom;background:#fffef9;padding-bottom:3mm}
+.candles .paper-blank{display:block;width:21mm;margin:auto;border-bottom:.3mm solid #505d54}
+.instruction p{font:11.4pt/1.38 "PT Sans",Arial,sans-serif;margin-bottom:1.5mm;text-wrap:pretty}
+.inventory>p:last-of-type{font-size:11.5pt}
+.instruction p:first-child{text-wrap:balance}
+/* The map keeps all twelve times inside their own paths. */
+.orders p{font-size:11pt;line-height:1.4;margin-bottom:1.25mm;text-wrap:pretty}
+.orders p:last-child{font-style:italic;color:#3b4b42}
+.field-chart{display:block;width:100%;margin:3mm auto}
+.field-chart .print-transition>path{stroke:#263e3b;stroke-width:2.9}
+.field-chart .edge-time rect{fill:#fffdf5;stroke:#506055;stroke-width:1.6}
+.field-chart .edge-time text{font:700 21.5px "PT Sans",Arial,sans-serif;fill:#223931}
+.field-chart .post-name{font:700 28px "PT Serif",Georgia,serif;fill:#1b2926}
+.field-chart .post-value{font:20px "PT Sans",Arial,sans-serif;fill:#273a34}
+.field-chart .post-value tspan{font-weight:bold;fill:#783825}
+.field-chart .wall-row-name{font:700 21px "PT Serif",Georgia,serif;fill:#6c382d}
+[data-field-kit] .map-legend{font:11.4pt/1.35 "PT Sans",Arial,sans-serif;margin:0}
+[data-field-kit] .paper-credentials{border-top:.55mm double var(--evergreen);border-bottom:.3mm solid #6e8073;background:#e9ebe0;margin-top:3mm;padding:3mm 4mm}
+[data-field-kit] dl{display:grid;grid-template-columns:52mm minmax(0,1fr);gap:1.8mm 4mm;margin:0;font:11pt/1.28 "PT Sans",Arial,sans-serif}
+[data-field-kit] dt{font-weight:700;color:var(--evergreen)}
+[data-field-kit] .fp{font:10.8pt/1.4 "PT Mono","Courier New",monospace;max-width:96mm;overflow-wrap:normal;word-break:normal}
+/* Moblit’s journal. */
+[data-field-kit] .registration{color:#58453b;font:10.5pt/1.25 "PT Sans",Arial,sans-serif;margin-bottom:2.4mm}
+.moblit-note{display:flex;align-items:center;gap:5mm;margin:1mm 0 4mm;padding:2.5mm 4mm 3mm;border-left:.65mm solid #49635e;background:#e8ece3}
+.moblit-note .watch-sketch{width:21mm;flex:none;transform:rotate(-12deg)}
+.moblit-note p{font:14.25pt/1.29 "Bradley Hand",Noteworthy,cursive;color:var(--pencil);margin:0 0 2mm}
+.moblit-note p span{white-space:nowrap}
+.time-line,.working{color:#243c37;font:700 11pt/1.3 "PT Sans",Arial,sans-serif}
+[data-field-kit] i{display:inline-block;width:12mm;height:6.5mm;margin:0 1mm;border-bottom:.32mm solid #4d594e;vertical-align:baseline}
+[data-field-kit] .map-post-table{margin-bottom:4mm}
+[data-field-kit] .map-route-table{table-layout:fixed}
+[data-field-kit] .map-route-table :is(td,th){text-align:center}
+[data-field-kit] .map-route-table tr>:nth-child(4){border-left:6mm solid #faf8ef}
+[data-field-kit] .map-route-table tr :is(td,th):nth-child(3n){font-weight:700}
+[data-field-kit] .control-mark{margin-top:4.2mm}
+[data-field-kit] .control-mark p{margin:0 0 1.7mm}
+.working{display:flex;justify-content:space-between;align-items:center;border-top:.24mm solid #9ea99b;margin-top:2.4mm;padding-top:1mm}
+.working i{width:10mm}
+.working span:last-child i{margin-right:0;width:17mm}
+

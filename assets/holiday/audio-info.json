@@ -1,0 +1,11 @@
+{
+  "durationSeconds": 29.625945945945947,
+  "sampleRate": 48000,
+  "peakLinear": 0.72,
+  "rms": 0.15332186045685725,
+  "melody": "Jingle Bells chorus; James Lord Pierpont (1857)",
+  "recording": "Original deterministic project rendering; modelled music-box tines, no third-party recording/samples",
+  "reference": "https://www.loc.gov/item/2023812429/",
+  "paper": "Original modelled paper foley; not an anime soundtrack",
+  "masterSha256": "b41182867bb05408df9f8d859f5d42fd9e7ed8c4857315e19cf978fefad6dd1e"
+}

@@ -1,0 +1,36 @@
+:root { --holiday-rail-height: 94px; }
+.holiday-rail { position: absolute; inset: 0 0 auto; z-index: 7; height: var(--holiday-rail-height); }
+#app.holiday-framed { padding-top: var(--holiday-rail-height); }
+#app.holiday-framed > .utility { top: calc(var(--holiday-rail-height) + 5px); }
+.holiday-framed .scene-card { padding-top: 49px; }
+.holiday-framed .scene-desk { padding-top: 49px; }
+.holiday-framed .scene-document { padding-top: 49px; }
+.holiday-garland { position: relative; width: 100%; height: 100%; }
+.holiday-cable { position: absolute; inset: 0; width: 100%; height: 44px; pointer-events: none; }
+.holiday-bulb { position: absolute; left: var(--lamp-x); top: 1px; z-index: 1; width: 44px; min-width: 44px; height: 47px; min-height: 44px; padding: 0; transform: translateX(-50%); border: 0!important; border-radius: 7px; background: transparent!important; box-shadow: none!important; touch-action: manipulation; }
+.holiday-bulb:focus-visible { outline: 2px solid #efdab5; outline-offset: 1px; }
+.holiday-hanger, .holiday-hanger svg { display: block; width: 44px; height: 32px; overflow: visible; pointer-events: none; }
+.holiday-hanger { position:absolute; top:var(--lamp-y); left:0; }
+.holiday-hanger svg { transform-origin:50% 0; }
+.holiday-amber { --bulb: #ecc384; --glass: #736557; }
+.holiday-red { --bulb: #cc8266; --glass: #76594f; }
+.holiday-green { --bulb: #b3c395; --glass: #586550; }
+.lamp-glass { fill: var(--glass); stroke: #c5b08b; stroke-width: .9; transition: fill 160ms ease; }
+.lamp-glow { fill: var(--bulb); opacity: 0; filter: blur(6px); transition: opacity 160ms ease; }
+.lamp-shine { opacity: .32; }
+.holiday-bulb.is-lit .lamp-glass { fill: var(--bulb); filter: drop-shadow(0 0 6px var(--bulb)); }
+.holiday-bulb.is-lit .lamp-glow { opacity: .42; }
+.holiday-bulb.is-lit .lamp-shine { opacity: .8; }
+.holiday-all { position: absolute; right: 8px; top: 49px; min-height: 44px; padding: 5px 10px!important; border: 0!important; background: transparent!important; color: #e4d7c3!important; text-decoration: underline; text-underline-offset: 4px; font: 13px/1.35 var(--sans,system-ui)!important; }
+.holiday-desk-tools { margin-top: 12px; }
+.holiday-desk-tools:empty, .holiday-room-notes:empty { display: none; }
+.holiday-desk-tools #holiday-musicbox { color: inherit; min-height: 44px; }
+@media(max-width:600px){
+ .holiday-framed .scene-desk { padding-top: 58px; }
+ .holiday-framed .scene-card, .holiday-framed .scene-document { padding-top: 56px; }
+}
+@media(prefers-reduced-motion:reduce){.holiday-hanger,.lamp-glass,.lamp-glow,.lamp-shine{transition:none!important}}
+@media(max-width:620px){
+ .holiday-framed .desk-talk { max-height: 150px; }
+ .holiday-framed .desk-room { row-gap: 10px; }
+}

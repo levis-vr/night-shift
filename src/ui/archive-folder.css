@@ -1,0 +1,95 @@
+/* The ribbon is part of the book, outside the two working pages. */
+body.archive-ui #app #main .nw-work button.nw-bookmark{
+ position:absolute;z-index:3;top:14%;right:calc(100% - 9px);min-width:57px;min-height:46px;
+ padding:8px 11px 8px 6px;border:1px solid #9a5d40;border-radius:4px 0 0 4px;
+ color:#fff1ce;background:linear-gradient(98deg,#70352c,#8b4838 72%,#522e23);
+ box-shadow:inset 0 0 0 3px #8c4837,inset 0 0 0 4px #d4a87588,0 4px 9px #0e08054d;
+ font:600 14px/1.2 var(--watch-ser);letter-spacing:.03em;
+}
+body.archive-ui #app #main .nw-work button.nw-bookmark:hover{background:#9e5138}
+.af-new{display:inline-block;width:8px;height:8px;margin-inline-start:8px;border-radius:50%;background:#ffc981;box-shadow:0 0 9px #ed922777}
+body.archive-ui #app #main .attachment-panel.surface-folder{
+ width:min(100%,1030px);background:#f4e8ce;color:#392818;
+ box-shadow:0 2px #b58b55,0 4px #f1dfbc,0 6px #956940,0 25px 70px #08050199;
+}
+#app #main .surface-folder>.attachment-body{
+ background:radial-gradient(ellipse at 33% 4%,#fff9e9ad,transparent 71%),repeating-linear-gradient(15deg,#6e3d1304 0 1px,transparent 1px 5px),#f0e2c6;
+ padding:clamp(18px,3vw,38px) var(--station-padding);scroll-padding-block:16px;
+}
+#app .af-folder{
+ display:grid;grid-template-columns:minmax(0,1.8fr) minmax(245px,1fr);gap:20px clamp(22px,3.8vw,60px);
+ font:16px/1.38 var(--sans);color:#362717;
+}
+#app .af-folder header{grid-column:1/-1;border-bottom:3px double #9361397a;padding:0 0 14px}
+#app .af-folder header span,#app .af-folder h4{
+ font:600 11px/1.5 var(--sans);color:#78512f;letter-spacing:.13em;text-transform:uppercase;
+}
+#app .af-folder h2{color:#362717;font:500 clamp(31px,3vw,44px)/1.12 var(--watch-ser);margin:4px 0 0}
+#app .af-folder h4{margin:0 0 6px}
+#app .af-folder :is(aside,section){min-width:0;margin:0;padding:0}
+#app .af-folder aside{border-inline-start:1px solid #9b653b5e;padding-left:clamp(14px,2.4vw,36px)}
+#app .af-folder details{margin:0;border:0;border-bottom:1px solid #9b653b52;background:transparent;padding:0;box-shadow:none;border-radius:0}
+#app .af-folder summary{
+ display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer;list-style:none;
+ padding:8px 3px;background:transparent;font:600 19px/1.26 var(--watch-ser);color:#382717;overflow-wrap:anywhere;
+}
+#app .af-folder summary::-webkit-details-marker{display:none}
+#app .af-folder summary:after{content:'＋';margin-left:auto;font:500 17px/1 var(--sans);color:#724423}
+#app .af-folder details[open]>summary:after{content:'−'}
+#app .af-folder summary:hover,#app .af-folder details[open]>summary{color:#80401e}
+#app .af-folder summary small{margin-left:auto;font:13px/1.2 var(--sans);color:#67503a;flex:none}
+#app .af-folder .af-case summary:after{margin-left:2px}
+.af-folder .af-number{width:37px;text-align:center;flex:none;font:500 16px/1.25 var(--watch-ser);color:#8e4c28}
+.af-folder .af-content{padding:8px 0 16px 51px}
+.af-docs,.af-links,.af-dialogue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.af-links,.af-dialogue{grid-template-columns:minmax(0,1fr);padding-bottom:14px}
+#app #main .af-folder button{
+ width:100%;position:static;min-width:0;min-height:43px;display:flex;flex-flow:column;align-items:start;justify-content:center;
+ text-align:left;padding:9px 13px;border-radius:4px;border:1px solid #82572f5e;color:#402b1c;
+ font:500 15px/1.32 var(--sans);white-space:normal;overflow-wrap:anywhere;background:#fff9e85e;
+ box-shadow:0 1px 1px #46221013;text-decoration:none;letter-spacing:normal;text-transform:none;
+}
+#app #main .af-folder button span{font-size:13px;color:inherit}
+#app #main .af-folder button.af-ruling{
+ margin-bottom:13px;background:#24453e;color:#fff4d8;border-color:#153b39;padding:11px 14px;
+ font:500 18px/1.3 var(--watch-ser)
+}
+#app #main .af-folder button:hover{background:#64412d;color:#fff6e3}
+#app #main :is(.af-folder,.investigation-board,.af-pin) :focus-visible{outline:3px solid #a34a1c;outline-offset:2px}
+.af-folder .af-new{background:#99441f}
+.af-reading .holiday-story-line{font:19px/1.6 var(--watch-ser);margin:.65em 0}
+.af-reading .message-author{display:block;font:600 14px/1.3 var(--sans);margin-bottom:5px;color:inherit}
+#app #main .investigation-board .af-card{
+ display:flex;align-items:start;flex-flow:column;width:100%;min-height:44px;background:transparent;border:0;
+ color:#422714;box-shadow:none;text-align:left;font:600 19px/1.28 var(--watch-ser);padding:4px;overflow-wrap:anywhere;
+}
+#app #main .investigation-board .af-card:hover{text-decoration:underline}
+#app #main :is(.investigation-board,.af-pin) summary{cursor:pointer;min-height:40px;padding-block:9px;font:500 15px/1.4 var(--sans);color:inherit}
+#app #main .surface-paths .paths-copy{padding-block:clamp(24px,5vh,54px)}
+#app #main .surface-paths .paths-copy .paths-line{margin-block:12px}
+#app #main .surface-paths .paths-copy .actions{margin:16px 0}
+#app #main .surface-paths .paths-first-table{margin-top:24px}
+@media(max-width:980px){
+ body.archive-ui #app #main .nw-work button.nw-bookmark{right:auto;left:8px;top:9px}
+}
+@media(max-width:750px){
+ #app .af-folder{grid-template-columns:minmax(0,1fr);gap:15px}
+ #app .af-folder aside{border:0;padding-left:0}
+ #app .af-folder .af-content{padding-left:0}
+ #app .af-folder summary{font-size:17px;gap:6px}
+ .af-folder .af-number{width:30px}
+ .af-docs{grid-template-columns:minmax(0,1fr)}
+ #app .af-folder summary small{font-size:11px}
+}
+#app .paths-finale{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#app [data-action="finale-desk"]{scroll-margin-block:14px;min-height:44px;padding-inline:24px}
+#app .surface-paths [data-action="finale-desk"]{background:#f3ce95;color:#23190e;border:1px solid #ffdfac}
+#app .surface-paths [data-action="finale-desk"]:is(:hover,:focus-visible){background:#ffe5b6;color:#23190e}
+#app .surface-paths [data-action="finale-desk"]:focus-visible{outline:3px solid #ffedc8;outline-offset:4px}
+#app #main .surface-paths .paths-copy:has(.paths-finale){padding-block:12px}
+#app #main .surface-paths .paths-copy:has(.paths-finale) .paths-first-table{min-height:208px;margin-block:16px 39px}
+#app #main .surface-paths .paths-copy:has(.paths-finale) .paths-line{font-size:19px;line-height:1.45}
+@media(min-height:700px){
+ #app #main .surface-paths .paths-stage:has(.paths-finale){padding-block:12px}
+ #app #main .surface-paths .paths-copy:has(.paths-finale) h2{margin-block:8px 14px}
+}

@@ -1,0 +1,25 @@
+{
+  "name": "night-shift",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ночная смена · локальная детективная игра",
+  "scripts": {
+    "start": "node start.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "setup": "node setup.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "2.0.1",
+    "@noble/hashes": "2.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "fflate": "0.8.3",
+    "playwright": "1.55.1",
+    "sharp": "0.35.5"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

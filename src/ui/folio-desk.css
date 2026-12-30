@@ -1,0 +1,123 @@
+/* Chapters IV and VIII share a paper surface. Keep controls in the reading
+   flow so a large text setting never pushes a decision behind another pane. */
+#app [data-folio]{--fd-rule:#b49b73;--fd-ink:#332a21;--fd-quiet:#624e36;--fd-paper:#fff7e2;--fd-blue:#263c49;color:var(--fd-ink);overflow-wrap:anywhere;line-height:1.45}
+#app [data-folio] [hidden]{display:none!important}
+#app [data-folio] :is(button,summary){min-height:44px;white-space:normal;line-height:1.3}
+#app [data-folio] summary{cursor:pointer;padding:11px 2px;color:#594226;font:600 14px/1.45 var(--sans)}
+#app [data-folio] :focus-visible{outline:3px solid #16627d;outline-offset:2px}
+#app [data-folio] :is(summary,button,input,h3,h4){scroll-margin-block:14px}
+#app [data-folio] button[aria-pressed=true]{background:var(--fd-blue);color:var(--fd-paper);border-color:#1d3441}
+#app [data-folio] p{font:16px/1.45 var(--sans);margin:8px 0}
+#app [data-folio] .fp{font:14px/1.5 var(--mono);letter-spacing:0;white-space:normal;word-break:normal;overflow-wrap:anywhere;display:block;margin:4px 0}
+#app [data-folio] .fd-kicker{display:block;color:#73471e;font:650 12px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.1em}
+#app [data-folio] .fd-hints details{margin-left:8px;border-left:2px solid var(--fd-rule);padding-left:12px}
+#app [data-folio] .fd-hints p{font:17px/1.45 var(--serif)}
+#app .fd-report{padding:clamp(12px,1.6vw,23px);background:linear-gradient(112deg,#eee2c7,#e0cdab)}
+#app .fd-report .fd-intro{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:24px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--fd-rule)}
+#app .fd-report .fd-intro h2{font:normal clamp(23px,2.1vw,31px)/1.2 var(--serif);margin:0}
+#app .fd-report .fd-intro p{margin:0;padding-left:18px;border-left:1px solid var(--fd-rule)}
+#app .fd-grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(322px,1fr);gap:18px;align-items:start}
+#app .fd-grid :is(.fd-copies,.fd-reader,#compare-output,.fd-decision){min-width:0;height:auto}
+#app .fd-report :is(.fd-tools,.fd-choices,.fd-bottom,.fd-result,.fd-actions),#app .fd-note .fd-reread{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#app .fd-report .fd-tools{margin-bottom:12px}
+#app .fd-report :is(.fd-tools,.fd-actions,.fd-choices) button{padding:8px 12px;flex:1 1 124px}
+#app .fd-report .fd-switch{display:none}
+#app .fd-report .report-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;height:auto}
+#app .fd-report .report-copy{background:linear-gradient(104deg,#fff9ea,#fbf2da);border:1px solid #baa47f;border-radius:3px;box-shadow:0 3px 7px #543b201f;min-height:0}
+#app .fd-report .report-copy>header{padding:5px 12px;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--fd-rule)}
+#app .fd-report .report-copy>header h3{margin:0;font:normal 22px/1.2 var(--serif)}
+#app .fd-report .report-scroll{min-height:105px;max-height:clamp(120px,40vh,385px);overflow-y:auto;overscroll-behavior:auto}
+#app .fd-report .report-lines{padding:4px 0}
+#app .fd-report .report-lines li{grid-template-columns:22px minmax(0,1fr);font:17px/1.35 var(--serif);align-items:center;padding:0 10px 0 2px;gap:7px;min-height:44px;border-bottom:1px solid #c8b99a73}
+#app .fd-report .report-lines li>div{padding-block:7px}
+#app .fd-report .report-lines mark{background:#ffde98;color:#482718;font-weight:600}
+#app .fd-report .report-lines .line-changed{background:#f8e6bf;border-left:3px solid #945424}
+#app .fd-report .line-number{font:13px/1.35 var(--mono);color:#745c3a}
+#app #main .fd-report .report-lines button.fd-row{padding:8px 2px;border:0;text-align:left;background:transparent;box-shadow:none;color:inherit;font:inherit;width:100%;display:block;border-radius:0}
+#app #main .fd-report .report-lines button.fd-row:is(:hover,:focus-visible){background:#f7dca1}
+#app .fd-report .report-copy>footer{padding:0 12px}
+#app .fd-report .report-copy>footer details[open]{max-height:none;overflow:visible}
+#app .fd-report .report-copy>footer summary{min-height:44px;font:600 14px/1.3 var(--sans);padding:11px 0}
+#app .fd-report #fd-row-note{font-size:15px;margin:12px 0}
+#app .fd-report .fd-light{background:radial-gradient(ellipse at 42% 26%,#fffdf3,#ffefc9);box-shadow:inset 0 0 26px #e6ca854d;border:1px solid #ac8b61;padding:10px 16px}
+#app .fd-ruler{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;font:600 15px var(--sans)}
+#app .fd-ruler input{width:100%;min-width:0;min-height:44px;accent-color:#7c4828;padding:0}
+#app .fd-layer{display:grid;align-items:center;grid-template-columns:22px minmax(0,1fr);gap:10px;padding-block:9px;font:18px/1.4 var(--serif);border-top:1px solid #c4ac8166}
+#app .fd-band{padding:7px 10px;border-left:3px solid #8e6335}
+#app .fd-a{background:rgba(207,133,36,calc(.32 - .3 * var(--fd-blend)))}
+#app .fd-b{background:rgba(49,109,141,calc(.02 + .26 * var(--fd-blend)));border-color:#446b7b}
+#app .fd-band b{font:600 15px var(--mono);padding-right:7px}
+#app .fd-report #fd-chronology{flex:1 1 200px}
+#app .fd-report #fd-chronology[open]{flex-basis:100%}
+#app .fd-report .fd-compared{flex:1 1 auto;color:#275445;font:600 16px/1.4 var(--sans)}
+#app .fd-report .fd-pencil{border-top:1px solid var(--fd-rule);margin-top:12px}
+#app .fd-report .fd-pencil+.fd-hints{margin-top:0;padding-top:0}
+#app .fd-report .fd-result [aria-disabled=true]{cursor:default}
+#app .fd-report .report-copy>footer details[open]{padding-bottom:10px}
+#app .fd-report #fd-chronology p{white-space:pre-line;font:17px/1.4 var(--serif)}
+#app .fd-report .fd-bottom{border-top:1px solid var(--fd-rule);padding-top:6px;gap:14px}
+#app .fd-report .fd-experiment{flex:1 1 260px}
+#app .fd-report .fd-experiment[open]{flex-basis:100%}
+#app .fd-report .fd-experiment textarea{display:block;min-height:75px;width:100%;font-size:16px}
+#app .fd-report .fd-decision{padding:15px 16px;background:#f8efd9;border:1px solid var(--fd-rule);border-top:4px solid var(--fd-blue);border-radius:3px;box-shadow:1px 5px 12px #73451920}
+#app .fd-report .fd-decision h3{font:normal 23px/1.23 var(--serif);margin:0 0 12px}
+#app .fd-report .fd-decision h4{font:normal 20px/1.22 var(--serif);margin:0 0 3px}
+#app .fd-report .fd-decision p{font:15px/1.43 var(--sans)}
+#app .fd-report .fd-reveal{background:#ebd9b5;padding:9px 11px;border-left:3px solid #8c5a2c}
+#app .fd-report .fd-decision .fd-quiet{font-size:14px;color:var(--fd-quiet)}
+#app .fd-report .fd-decision :is(.fd-manifest,.fd-assigned article,.fd-hints){border-top:1px solid #bba67e;padding-top:9px;margin-top:10px}
+#app .fd-report .fd-manifest .primary{flex-basis:100%}
+#app .fd-report .fd-result{justify-content:space-between}
+#app .fd-report .fd-result button{font-size:14px;padding:8px 11px}
+#app .fd-report .fd-signature{font:14px/1.35 var(--sans)}
+#app .fd-report .fd-match{color:#235440;font-weight:650;margin-bottom:0}
+#app .fd-report .fd-mismatch{color:#873820;font-weight:650;margin-bottom:0}
+#app .fd-report .report-role{max-width:52%;font:600 15px/1.4 var(--sans)}
+#app .fd-report .fd-assigned details summary{padding:10px 0}
+#app .fd-report #manifest-dock{margin-top:14px}
+#app .fd-report .fd-hashes{background:#eee1c5;padding:8px 11px;font-size:14px}
+#app .fd-report .fd-hashes>div+div{border-top:1px solid var(--fd-rule);padding-top:7px;margin-top:7px}
+#app .fd-report [data-action=report-finish]{width:100%}
+#app .fd-note [data-note-controls]{display:grid;justify-items:start;gap:12px}
+#app .fd-note #note-save-status{display:flex;align-items:center;min-height:44px;font:600 16px/1.45 var(--sans);color:var(--fd-ink)}
+#app .fd-note [aria-disabled=true]{cursor:progress}
+#app .fd-note .fd-edge{border-bottom:7px solid #564331;padding:12px 5% 0;background:linear-gradient(155deg,#384b53,#1a2934);box-shadow:inset 0 2px 6px #10192659;margin-bottom:20px}
+#app .fd-note .fd-leaf{position:relative;padding:16px clamp(16px,4vw,36px) 18px;background:linear-gradient(116deg,#fff7db,#ede0bd);margin-left:auto;max-width:620px;box-shadow:-4px 2px 14px #0004}
+#app .fd-note .fd-leaf:before{content:"";position:absolute;top:0;left:25px;width:28%;height:4px;background:#b4996a}
+#app .fd-note .fd-leaf h2{font:normal clamp(20px,2vw,24px)/1.3 var(--serif);margin:0}
+#app .fd-note .fd-leaf .warning-words{font:italic clamp(18px,2vw,23px)/1.4 var(--serif);margin:9px 0;color:#3b3226}
+#app .fd-note .fd-blank{width:32%;border-bottom:1px solid #866e49;height:10px;margin-left:auto}
+#app .fd-note .note-investigation{padding-top:0;margin-top:0;border-top:0}
+#app .fd-note .fd-key{white-space:nowrap}
+#app .fd-note .fd-findings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;clear:both;margin:12px 0}
+#app .fd-note .fd-findings details{border:1px solid var(--fd-rule);background:#fff8e4;padding:0 14px}
+#app .fd-note .fd-findings summary{font-size:15px;color:var(--fd-quiet)}
+#app .fd-note .fd-findings strong{display:block;color:var(--fd-ink);margin-top:5px;font:normal 19px/1.3 var(--serif)}
+#app .fd-note .fd-findings p{border-top:1px solid var(--fd-rule);padding:10px 0;font-size:15px;margin:0}
+#app .fd-note .fd-reread{gap:16px;margin-top:12px}
+@media(max-width:1000px){
+ #app .fd-grid{grid-template-columns:minmax(0,1fr)}
+ #app .fd-report .fd-intro{grid-template-columns:1fr;gap:6px}
+ #app .fd-report .fd-intro p{border:0;padding:0}
+ #app .fd-report .fd-manifest .primary{flex-basis:230px}
+}
+@media(max-width:700px){
+ #app .fd-report .fd-switch{display:flex;gap:5px;margin-bottom:9px}
+ #app .fd-report .fd-switch button{flex:1;padding:6px}
+ #app .fd-report .report-pair:not([data-side=both]){grid-template-columns:minmax(0,1fr)}
+ #app .fd-report .report-pair:not([data-side=both]) .report-copy{grid-area:1 / 1}
+ #app .fd-report .report-pair[data-side=a] [data-copy=b],#app .fd-report .report-pair[data-side=b] [data-copy=a]{visibility:hidden;pointer-events:none}
+ #app .fd-report .report-pair{gap:6px}
+ #app .fd-report .report-copy>header{padding:8px 7px 0;gap:0;justify-content:center;text-align:center}
+ #app .fd-report .report-lines li{font-size:16px;grid-template-columns:15px minmax(0,1fr);padding-right:5px;gap:3px}
+ #app .fd-report .report-copy>footer{padding:0 7px}
+ #app .fd-report .report-copy>footer summary{font-size:13px}
+ #app .fd-report .fd-bottom{gap:6px}
+ #app .fd-report .fd-decision{padding:12px}
+ #app .fd-note .fd-findings{grid-template-columns:1fr;gap:8px}
+ #app .fd-note .fd-reread{gap:6px}
+ #app .fd-report .fd-tools button{padding:6px 8px;flex:1 1 110px}
+ #app .fd-report .fd-actions button{flex-basis:100%}
+ #app .fd-report .fd-light{padding:7px}
+ #app .fd-layer{font-size:16px}
+}

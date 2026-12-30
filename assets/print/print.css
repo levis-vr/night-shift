@@ -1,0 +1,54 @@
+*{box-sizing:border-box}
+body{margin:0;background:#d8d1c1;color:#302b23;font:14px/1.45 Georgia,'Times New Roman',serif}
+.controls{padding:15px;text-align:center;font:13px Arial,sans-serif}
+.page{position:relative;width:210mm;height:297mm;margin:8mm auto;padding:17mm 20mm 22mm;background:#fffdf7;break-after:page}
+.page:last-child{break-after:auto}
+h1,h2{font-weight:normal;margin:0 0 4mm;font-size:27px;line-height:1.2}
+p{margin:0 0 3mm}h3{font:600 14px/1.3 Arial,sans-serif;margin:3mm 0 2mm}
+.paper-eyebrow{display:block;font:11px/1.4 Arial,sans-serif;letter-spacing:.9px;margin-bottom:3mm}
+.paper-sender{font-style:italic;font-size:14px;line-height:1.45;margin:3mm 0 4mm;max-width:154mm}
+table{border-collapse:collapse;width:100%;font:13px/1.4 Arial,sans-serif}
+th,td{padding:2mm 3mm;border-bottom:1px solid #c2b69d;text-align:left;vertical-align:top}
+thead th{border-bottom:1px solid #73664d;font-weight:600}
+caption{text-align:left;margin:4mm 0 2mm;font:600 14px/1.4 Arial,sans-serif}
+.paper-puzzle table{margin:0 0 3mm;font-size:13px}
+.paper-puzzle th,.paper-puzzle td{text-align:center;padding:1.3mm 3mm}
+.paper-puzzle blockquote{margin:0 0 3mm;padding:2mm 4mm;border-left:2px solid #827354;background:#f2eddf;font-size:13.5px;line-height:1.45}
+.paper-access,.paper-credentials{border-top:1px solid #ad9c7d;padding-top:2mm;margin-top:3mm}
+.paper-access h3,.paper-credentials h3{margin:0 0 2mm}
+dl{display:grid;grid-template-columns:43mm minmax(0,1fr);gap:1.3mm 4mm;margin:0;font:12px/1.5 Arial,sans-serif}
+dd{margin:0;overflow-wrap:anywhere}
+.paper-access dd{font:13px/1.4 'Courier New',monospace}
+.site-address{margin:0 0 2mm;font:14px/1.4 Arial,sans-serif;overflow-wrap:anywhere}
+.site-address a{color:inherit;text-decoration:none}
+.access-explanation{font:11.5px/1.45 Arial,sans-serif;margin:2mm 0 0}
+.fp{font:12px/1.5 'Courier New',monospace}
+.wall-map{width:170mm;height:auto;display:block;margin:4mm auto 3mm}
+.print-transition>path{fill:none;stroke:#554f43;stroke-width:1.8}
+.edge-time rect{fill:#fffdf7;stroke:#a79c86;stroke-width:1}
+.edge-time text{font:18px Arial,sans-serif;fill:#29251f}
+.map-post circle{fill:#fffdf7;stroke:#302b23;stroke-width:2}
+.post-name{font:600 22px Arial,sans-serif;fill:#302b23}
+.post-value{font:18px Arial,sans-serif;fill:#302b23}
+.wall-row-name{font:24px Georgia,serif;fill:#40392d}
+.map-legend{font:13px/1.5 Arial,sans-serif;margin:0}
+[data-print-page=journal]>p{font-size:14px}
+.map-post-table{margin-bottom:4mm}
+.map-post-table th,.map-post-table td{white-space:nowrap}
+.map-route-table{font-size:13px}
+.map-route-table td,.map-route-table th{padding:1.65mm 3mm}
+.map-route-table th:last-child,.map-route-table td:last-child{text-align:center}
+.control-mark{margin-top:4mm}.control-mark p{font-size:13px}
+footer{position:absolute;bottom:11mm;left:20mm;right:20mm;border-top:1px solid #b7a88a;padding-top:2.5mm;font:11px/1.3 Arial,sans-serif;color:#605540}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.controls{display:none}.page{margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+.paper-puzzle .paper-words{text-align:left;font-size:14px;line-height:1.5;word-break:normal;overflow-wrap:normal;hyphens:none;padding:1.7mm 3mm}
+.paper-puzzle:has(.paper-words) table{table-layout:fixed}.paper-puzzle:has(.paper-words) th:first-child{width:30mm}
+.candles-paper{font-size:14px;line-height:1.42}
+.candles-paper .paper-puzzle{border-top:1px solid #8c816b}
+.candles-paper .paper-puzzle ul{margin:0 0 3mm;padding-left:6mm}
+.candles-paper .paper-puzzle li{padding-left:1mm;margin-bottom:.6mm}
+.candles-paper .paper-puzzle table{table-layout:fixed}
+.candles-paper .paper-puzzle th,.candles-paper .paper-puzzle td{padding:1.5mm .5mm}
+.candles-paper .paper-puzzle td{padding-bottom:3mm}
+.candles-paper .paper-access,.candles-paper .paper-credentials{margin-top:3mm}

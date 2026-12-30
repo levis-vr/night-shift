@@ -1,0 +1,70 @@
+<div class="cargo-room">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="metal" x1="0" y1="0" x2=".8" y2=".7"><stop stop-color="#f8d499"/><stop offset=".25" stop-color="#996234"/><stop offset=".55" stop-color="#d5aa67"/><stop offset="1" stop-color="#6f421f"/></linearGradient>
+<symbol id="bracket" viewBox="0 0 100 100"><path d="M1 1H90L99 12 90 21H21V90L12 99 1 90Z" fill="url(#metal)" stroke="#422b18" stroke-width="2"/><g fill="#4a321f" stroke="#f3c586"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="80" r="5"/><circle cx="80" cy="12" r="5"/></g></symbol>
+<symbol id="turn" viewBox="0 0 24 24"><path d="M20 10a8.6 8.6 0 1 0-1.6 7M20 3v7h-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.35"/></symbol>
+<symbol id="remove" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"/></symbol>
+<symbol id="stamp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M4 13h16l2 5H2ZM3 21h18M10 13V9C5 1 19 1 14 9v4"/></g></symbol>
+</defs></svg>
+<div class="beams" aria-hidden="true"></div>
+<main id="shop">
+<header>
+<div class="heading">
+<svg class="brand" viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+<circle cx="36" cy="36" r="33"/><circle cx="36" cy="36" r="28" stroke-dasharray="2 4"/>
+<path d="M16 45V28l20-12 20 12v17L36 56zM16 28l20 12 20-12M36 40v16M25 22l20 12v9l-5 3v-9L21 25" stroke-linejoin="round"/></svg>
+<div><slot name="controls"></slot><h1>Два больших <span>герба</span></h1></div>
+</div>
+<div class="brief"><p id="goal">Собери обе партии. В каждой раме должны сойтись и герб, и следы сетки.</p><p id="move">Перетащи ящик в раму. Для обмена нажми на два ящика. Можно из разных рам.</p></div>
+<button id="lamp" type="button" aria-label="Боковой свет" aria-pressed="false" aria-keyshortcuts="L ArrowLeft ArrowRight" title="Посветить сбоку">
+ <span class="track"><span></span></span>
+ <span class="lamp-object">
+ <svg viewBox="0 0 124 176" fill="none" aria-hidden="true">
+ <defs>
+ <linearGradient id="oldGold"><stop stop-color="#53341a"/><stop offset=".13" stop-color="#e0a55b"/><stop offset=".27" stop-color="#ffe4a3"/><stop offset=".47" stop-color="#b6813d"/><stop offset=".8" stop-color="#815026"/><stop offset=".91" stop-color="#ce9751"/><stop offset="1" stop-color="#48270e"/></linearGradient>
+ <linearGradient id="iron"><stop stop-color="#121719"/><stop offset=".13" stop-color="#51635b"/><stop offset=".24" stop-color="#7c8570"/><stop offset=".38" stop-color="#34433c"/><stop offset=".8" stop-color="#0d1316"/><stop offset=".94" stop-color="#3c4842"/><stop offset="1" stop-color="#0b1014"/></linearGradient>
+ <radialGradient id="lit"><stop stop-color="#fff5c3"/><stop offset=".48" stop-color="#ffc559"/><stop offset=".75" stop-color="#f5861e"/><stop offset="1" stop-color="#8f440e"/></radialGradient>
+ <radialGradient id="halo"><stop stop-color="#ffce59" stop-opacity=".85"/><stop offset=".6" stop-color="#ffbb34" stop-opacity=".31"/><stop offset="1" stop-color="#ffa80c" stop-opacity="0"/></radialGradient>
+ </defs>
+ <ellipse cx="62" cy="165" rx="56" ry="9" fill="#130904" opacity=".8"/>
+ <path d="M25 67C2-21 122-21 99 67" stroke="#1b1612" stroke-width="7"/><path d="M25 67C2-21 122-21 99 67" stroke="url(#oldGold)" stroke-width="4"/>
+ <path d="M35 140Q14 137 15 112L17 76Q19 56 41 50M89 140Q110 137 109 112L107 76Q105 56 83 50" stroke="#131617" stroke-width="15"/>
+ <path d="M35 140Q14 137 15 112L17 76Q19 56 41 50M89 140Q110 137 109 112L107 76Q105 56 83 50" stroke="url(#iron)" stroke-width="10"/>
+ <path d="M40 57H84L94 111Q96 124 82 135H42Q28 124 30 111Z" stroke="#ffdfa1" stroke-width="3" fill="url(#lit)"/>
+ <ellipse cx="62" cy="94" rx="63" ry="70" fill="url(#halo)"/>
+ <path d="M39 99L46 65M37 110L37 106" stroke="#fffbea" stroke-opacity=".82" stroke-width="4" stroke-linecap="round"/>
+ <path class="flame" fill="#fffbed" d="M62 116Q39 105 63 70Q63 84 73 95Q80 111 62 116Z"/>
+ <path d="M59 120V110H65V120M50 124H74L83 137H41Z" fill="#522715" stroke="#512d16" stroke-width="3"/>
+ <path d="M32 63L93 112M92 63L31 112" stroke="#673a1d" stroke-width="3"/>
+ <path d="M32 62L93 111M92 62L31 111" stroke="#d69753" stroke-width="1"/>
+ <path d="M37 52V34H87V52L98 59V65H26V59Z" fill="url(#iron)" stroke="#261d15" stroke-width="2"/>
+ <g fill="#140f0b"><path d="M42 38H48V48H42ZM54 38H60V48H54ZM66 38H72V48H66ZM78 38H84V48H78Z"/></g>
+ <path d="M35 34L43 25H81L89 34ZM27 60H97V65H27ZM35 51H89V54H35Z" fill="url(#oldGold)" stroke="#4d351d"/>
+ <path d="M38 131H86L105 153V164H19V153Z" fill="url(#iron)" stroke="#171917" stroke-width="3"/>
+ <path d="M34 128H90V136H34ZM16 159H108V166H16ZM25 147H99V151H25Z" fill="url(#oldGold)" stroke="#342615"/>
+ <circle cx="62" cy="146" r="10" fill="url(#oldGold)" stroke="#392c20" stroke-width="2"/>
+ <path d="M57 145h10" stroke="#342615" stroke-width="3"/>
+ </svg>
+ </span>
+ <span class="lamp-label">Боковой свет <kbd>L</kbd></span>
+</button>
+</header>
+<div id="work" class="work" aria-describedby="keys">
+<section><h2 class="cap" id="left-label">Груз 04</h2><div class="frame" id="left" role="group" aria-labelledby="left-label"></div></section>
+<section class="middle"><h2 class="cap" id="table-label">На столе</h2><div class="rack" id="reserve" role="group" aria-labelledby="table-label"></div>
+<section id="verdict" aria-labelledby="seal" class="paper" hidden>
+<i class="tack"></i><svg viewBox="0 0 74 52" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="70" height="46" rx="3"/><path d="M3 4L37 29 71 4M3 48L28 23M71 48L46 23"/><circle cx="37" cy="28" r="9" fill="#933722" stroke="#69241b"/><path d="M37 22 39 27 43 28 39 30 37 34 35 30 31 28 35 27Z" fill="#ecc676" stroke="none"/></svg>
+<h2 id="seal" tabindex="-1">Утренний приказ</h2><p id="order"></p><p id="hold"></p>
+</section>
+</section>
+<section><h2 class="cap" id="right-label">Соседняя партия</h2><div class="frame" id="right" role="group" aria-labelledby="right-label"></div></section>
+</div>
+<footer>
+<div class="dialog" part="cargo-voice"><div class="speaker" part="cargo-line">Армин</div><p id="reply" part="cargo-line" aria-live="polite"></p><slot name="recap"></slot></div>
+<button id="hint" type="button" aria-controls="reply" aria-expanded="false">Подсказка</button>
+<button id="check" disabled><svg aria-hidden="true"><use href="#stamp"/></svg><span>Проверить обе партии</span></button>
+</footer>
+<div class="sr" id="keys">Стрелки — перемещение. Enter или пробел — выбрать и поставить. R — повернуть по часовой стрелке. Delete — убрать ящик из рамы, если на столе есть место. Escape — отменить выбор. L — переключить свет.</div>
+<div class="sr" role="status" id="status"></div>
+</main>
+</div>

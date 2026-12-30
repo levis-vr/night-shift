@@ -1,0 +1,51 @@
+import {writeWatchArt} from './night-watch-assets.mjs';
+import {htmlScriptHashes} from './online-csp.mjs';
+import {PRIVATE_CONTENT_API_VERSION,writePrivatePhotos} from './online-private-content.mjs';
+import {PAPER_CALLSIGN} from '../src/content/redesign-callsign.js';
+import {compileOnlinePlayer} from './compile-online-player.mjs';
+import {U2_HANDOFF_SHA256} from '../src/content/password-entry-writing.js';
+import {compileOnlineShell} from './compile-online-shell.mjs';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';import path from 'node:path';import {fileURLToPath} from 'node:url';import {randomBytes,createHash} from 'node:crypto';import {spawnSync} from 'node:child_process';import {build} from 'esbuild';import {sourceDigest} from './release-validation.mjs';import {onlineValidationPlugin} from './online-validation-transform.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),out=path.resolve(root,process.argv[2]||'online-release');
+if(!['online-release'].includes(path.relative(root,out))&&!path.relative(root,out).startsWith('.work'+path.sep))throw Error('Online output must be isolated from offline release');
+const anonymousReview=process.argv.includes('--anonymous-review');
+if(anonymousReview&&(!path.relative(root,out).startsWith('.work'+path.sep)||process.env.QUEST_ONLINE_PERSONALIZATION))throw Error('Anonymous review requires an isolated .work seed and synthetic data');
+const work=anonymousReview?out+'-seed':path.join(root,'.work/online-frontend-20261108');await mkdir(work,{recursive:true});
+const redesign=process.argv.includes('--paper-callsign');
+const storyEntryPolicy=redesign?PAPER_CALLSIGN:'original-puzzle-v1';
+// Local demo only. A text override is applied before the game signs its letter.
+if(!anonymousReview||!redesign) throw Error('Run npm start to build the local demo');
+const synthetic=true,configPath=path.join(work,'synthetic-config.json');
+const readJSON=async name=>JSON.parse(await readFile(path.join(root,name),'utf8'));
+const example=await readJSON('personalization.example.json');
+const local=await readJSON('personalization.local.json').catch(error=>{
+ if(error.code==='ENOENT')return {};
+ throw Error('Invalid personalization.local.json');
+});
+const fields=['recipientName','organizerName','trustedContactDisplay','finalLetter'];
+const config={buildMode:'demo',photoAssets:[],musicAssets:[],trustedContactUrl:''};
+for(const name of fields)config[name]=Object.hasOwn(local,name)?local[name]:example[name];
+await writeFile(configPath,JSON.stringify(config,null,2),{flag:'wx',mode:0o600});
+const seedPath=path.join(work,'private-seed-manifests',randomBytes(12).toString('hex'));const seed=spawnSync(process.execPath,[path.join(root,'scripts/build-gift.mjs'),configPath,seedPath],{cwd:root,encoding:'utf8',env:{...process.env,QUEST_ONLINE_SEED:'1',QUEST_REDESIGN_ENTRY:redesign?'1':'0',QUEST_HOLIDAY_MODE:process.env.QUEST_HOLIDAY_MODE||'review'}});if(seed.status!==0)throw Error('Private signed seed build failed: '+seed.stderr);const seedManifest=JSON.parse(await readFile(path.join(seedPath,'organizer/build-manifest.json'),'utf8'));
+const data=JSON.parse(await readFile(path.join(root,'private',seedManifest.buildId,'game-data.json'),'utf8'));const buildId=(synthetic?'ONLINE-DEMO-':'ONLINE-GIFT-')+new Date().toISOString().slice(0,10).replaceAll('-','')+'-'+randomBytes(3).toString('hex').toUpperCase();data.buildId=buildId;data.authMode='password-only';data.storyEntryPolicy=storyEntryPolicy;if(redesign){data.entryCapability=PAPER_CALLSIGN;delete data.personal.recipientCallsign;}if(JSON.stringify(data).includes(seedManifest.buildId))throw Error('Signed game payload unexpectedly binds the seed identifier');
+if(process.env.QUEST_HOLIDAY_MEDIA_FIXTURE==='1'){for(const [id,name] of [['opening','opening.wav'],['memory','memory.wav'],['letter','letter.wav']])data.media.music.push({id,title:'Технический сигнал · не саундтрек',dataUrl:'data:audio/wav;base64,'+(await readFile(path.join(root,'tests/fixtures/media/technical-media',name))).toString('base64')});}
+if(anonymousReview)data.anonymousReview=true;
+const privateDir=path.join(root,'private',buildId);await mkdir(privateDir,{recursive:true,mode:0o700});await writeFile(path.join(privateDir,'game-data.json'),JSON.stringify(data,null,2),{mode:0o600});
+const game=path.join(out,'games',buildId);await mkdir(game,{recursive:true});const hash=b=>createHash('sha256').update(b).digest('hex');
+const player=await compileOnlinePlayer(data,{root});
+const minimal={schemaVersion:8,buildId,entryCapability:data.entryCapability,holiday:data.holiday?{enabled:true}:undefined,rootFingerprint:data.rootFingerprint,rootCandidates:data.rootCandidates,certificates:data.certificates,supply:data.supply,documents:Object.fromEntries(Object.entries(data.documents).map(([id,d])=>[id,Object.fromEntries(['id','title','type','unlock','signer','payload','signature','dataUrl','byteHash'].filter(k=>d[k]!==undefined).map(k=>[k,d[k]]))])),personal:{trustedContactDisplay:data.personal.trustedContactDisplay},media:{music:data.media.music.map(t=>({id:t.id}))},epilogueB64:data.epilogueB64};
+const validatorBundle=await build({stdin:{contents:"import {versionValidator} from './src/online/server-validation.js'; export {versionValidator};",resolveDir:root,sourcefile:'online-validator-entry.js'},bundle:true,write:false,platform:'node',format:'esm',target:'node24',minify:true,plugins:[onlineValidationPlugin()]});
+const adapter=`import {readFileSync} from 'node:fs';\nimport {versionValidator} from './validator.mjs';\nconst data=JSON.parse(readFileSync(new URL('./validation-data.json',import.meta.url),'utf8'));\nexport const buildId=${JSON.stringify(buildId)};\nconst {authorizeEntry,entryPolicy,...game}=versionValidator(data);\nexport const version={...game,html:readFileSync(new URL('./player.html',import.meta.url),'utf8')};\n`;
+const files={'player.html':player,'validation-data.json':JSON.stringify(minimal),'validator.mjs':validatorBundle.outputFiles[0].text,'adapter.mjs':adapter};for(const [file,content] of Object.entries(files))await writeFile(path.join(game,file),content,{flag:'wx'});
+const {versionValidator}=await import('../src/online/server-validation.js'),{fixture}=await import('./online-contract-fixtures.mjs');const contractVersion=versionValidator(minimal),partial=fixture(data,2);partial.drafts.cipher={cipher:'XYNW VNVX',key:'9',memory:''};const contractFixtures={initial:contractVersion.initialState(),partial:contractVersion.validate(partial),complete:contractVersion.validate(fixture(data,8))};await mkdir(path.join(game,'fixtures'));for(const [name,state] of Object.entries(contractFixtures)){const filename='fixtures/'+name+'.json',content=JSON.stringify({state,expectedProjection:contractVersion.project(state)},null,2);files[filename]=content;await writeFile(path.join(game,filename),content,{flag:'wx'});}
+const {descriptors:privatePhotos,files:photoFiles}=await writePrivatePhotos(data,game);
+await mkdir(path.join(game,'ui'));
+const shell=await compileOnlineShell(data,{root});
+const pages={'player.html':player,'ui/shell.html':shell};
+for(const [file,html] of Object.entries(pages))if(file!=='player.html')await writeFile(path.join(game,file),html,{flag:'wx'});
+const artifactPath=file=>'games/'+buildId+'/'+file;
+const artifacts=await writeWatchArt(root,out);
+for(const file of [...Object.keys(files),...Object.keys(pages).filter(file=>file!=='player.html'),...photoFiles])artifacts[artifactPath(file)]=hash(await readFile(path.join(game,file)));
+const scriptHashes=Object.fromEntries(Object.entries(pages).map(([file,html])=>[artifactPath(file),htmlScriptHashes(html)]));
+const clientArtifacts=Object.keys(pages).map(artifactPath),publicShellArtifacts=['ui/shell.html'].map(artifactPath),authenticatedArtifacts=['player.html'].map(artifactPath);
+const manifest={buildId,watchArtVersion:1,privateContentApiVersion:PRIVATE_CONTENT_API_VERSION,privatePhotos,scriptHashes,authMode:'password-only',storyEntryPolicy,...(redesign?{entryCapability:PAPER_CALLSIGN,redesignWritingSha256:hash(await readFile(path.join(root,'src/content/redesign-writing.js')))}:{}),passwordWritingSha256:U2_HANDOFF_SHA256,entryAdapterHash:artifacts['games/'+buildId+'/adapter.mjs'],clientArtifacts,publicShellArtifacts,authenticatedArtifacts,apiVersion:1,stateSchemaVersion:8,status:'built_for_local_integration',mode:'online-only',synthetic,holiday:data.holiday?{enabled:true,reviewProps:data.holiday.reviewProps,writingStatus:data.holiday.writingStatus,writingSha256:data.holiday.writingSha256,audio:data.holiday.audio}:null,sourceSha256:await sourceDigest(root),scenarioSha256:seedManifest.scenarioSha256,warmHandoffSha256:seedManifest.warmHandoffSha256,createdAt:new Date().toISOString(),routes:{shell:'/',player:redesign?'/play':'/play/'+buildId},uiDirectory:'games/'+buildId+'/ui',privateServerArtifacts:['adapter.mjs','validator.mjs','validation-data.json',...photoFiles,...Object.keys(contractFixtures).map(name=>'fixtures/'+name+'.json')].map(name=>'games/'+buildId+'/'+name),files:artifacts};await writeFile(path.join(game,'manifest.json'),JSON.stringify(manifest,null,2),{flag:'wx'});await writeFile(path.join(out,'manifest.json'),JSON.stringify(manifest,null,2));console.log(JSON.stringify({buildId,output:out,artifacts:Object.keys(artifacts).length,offlineReleaseChanged:false},null,2));

@@ -1,0 +1,57 @@
+html.reading-gift, html.reading-gift body { overflow:hidden!important;overscroll-behavior:none }
+body.archive-ui dialog.gift-cover {
+ position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-height:none;max-width:none;
+ padding:0;margin:0;border:0;border-radius:0;box-shadow:none;background:#f7f0e2;
+ color:#402d27;overflow:hidden;isolation:isolate;color-scheme:light;
+}
+body.archive-ui dialog.gift-cover::backdrop {background:#271e18c9;backdrop-filter:blur(6px)}
+.gift-cover>.gift-reader { width:100%;height:100%;overflow:auto;overscroll-behavior:contain;outline:0;scroll-behavior:auto }
+.gift-cover .gift-cinema { display:block;width:100%;height:100%;margin:0;border:0;background:#39091c }
+body.archive-ui .gift-cover>.gift-dismiss[hidden] {display:none!important}
+body.archive-ui .gift-cover[data-covered]>.gift-reader,body.archive-ui .gift-cover[data-covered] .gift-reader dialog {visibility:hidden!important}
+body.archive-ui .gift-cover>.gift-dismiss{
+ position:absolute;z-index:10;top:max(env(safe-area-inset-top),8px);right:max(env(safe-area-inset-right),10px);
+ display:grid;place-items:center;min-height:44px;width:44px;height:44px;min-width:0;padding:0;
+ background:rgba(255,251,242,.89);border:1px solid #86644636;border-radius:50%;box-shadow:0 2px 12px #50311f10;
+ color:#503a32;cursor:pointer;touch-action:manipulation;
+}
+body.archive-ui .gift-cover>.gift-dismiss:focus-visible {outline:2px solid #773534;outline-offset:3px}
+.gift-status {min-height:100%;display:grid;align-content:center;justify-items:center;font:20px/1.5 Georgia,serif}
+.gift-status button {color:#553129;background:#f8eadd;border:1px solid #bc9d80;padding:10px 24px;border-radius:30px}
+body.archive-ui #app .personal-letter button[data-read-gift] {margin-block:14px 26px}
+@media (prefers-reduced-motion:no-preference) {
+ .gift-cover[open]:not(.gift-reread) {animation:open-gift-cover .42s cubic-bezier(.15,.7,.25,1) both}
+ @keyframes open-gift-cover {from{opacity:0;transform:translateY(14px) scale(.978)}to{opacity:1;transform:none}}
+}
+
+/* Leave the text column clear and retain a full touch target in the margin. */
+@media(max-width:1050px){
+ body.archive-ui .gift-past-start>.gift-dismiss{
+  top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);
+  display:flex;align-items:flex-start;justify-content:flex-end;
+  background:none;border:none;box-shadow:none;padding:6px 3px 0 0;
+ }
+ body.archive-ui .gift-past-start>.gift-dismiss svg{
+  width:clamp(23px,6.6vw,32px);height:clamp(23px,6.6vw,32px);
+  background:rgba(255,251,242,.96);box-shadow:0 1px 5px #34231426;
+  border:1px solid #80644038;border-radius:50%;box-sizing:border-box;padding:4px;
+ }
+}
+
+/* Only the cinema reader gets a footer. The iframe owns all film controls. */
+.gift-cover>.gift-reader:has(>.gift-cinema){display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+.gift-cover .gift-cinema{min-width:0;min-height:0}
+.gift-cover .gift-cinema-footer:not([hidden]){
+ display:flex;justify-content:center;align-items:center;
+ padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
+ background:radial-gradient(ellipse at 50% 140%,#6b2034,transparent 68%),#2b0d19;
+ border-top:1px solid #ba8c63;color-scheme:dark;
+}
+.gift-cover .gift-cinema-footer[hidden]{display:none}
+body.archive-ui .gift-cover button[data-gift-code]{
+ min-height:44px;padding:10px 32px;border-radius:5px;border:1px solid #ffdfa2;
+ color:#39101c;background:linear-gradient(#ffebc5,#e7bb80);box-shadow:inset 0 0 0 2px #e6ba80,inset 0 0 0 3px #a16a38;
+ font:600 18px/1.35 Georgia,serif;letter-spacing:.015em;cursor:pointer;touch-action:manipulation;
+}
+body.archive-ui .gift-cover button[data-gift-code]:hover{background:#fff1ce}
+body.archive-ui .gift-cover button[data-gift-code]:focus-visible{outline:2px solid #fff3cc;outline-offset:4px}

@@ -1,0 +1,180 @@
+/* Winter headquarters. The room and the lamp stay in one frame at every stage. */
+body.archive-ui{
+ --watch-ser:Georgia,"Times New Roman",serif;
+ --watch-surface:var(--nw-study,none) 57% 50% / cover no-repeat;
+ --watch-gold:#f1c589;--watch-ink:#382518;
+ background:#21130d var(--watch-surface);
+}
+body.archive-ui #app #main.scene-card.holiday-scene,.archive-ui #online-layer.password-layer{
+ background:linear-gradient(#130b092b,#160d0a63),var(--watch-surface);
+}
+.archive-ui #online-layer.password-layer{overflow:auto;align-items:safe center;padding:clamp(12px,4vw,36px)}
+.archive-ui #online-layer.password-layer .online-pane,.archive-ui #app .pass-card{
+ --archive-light:#78421d;--archive-muted:#664226;
+ background:radial-gradient(ellipse at 75% 15%,#fdf4d9,transparent 83%),#e2c597;
+ color:var(--watch-ink);border:1px solid #d5b17c;border-radius:4px;
+ box-shadow:0 1px #8a643b,0 3px #f1ce95,0 5px #61432b,0 20px 60px #0e0507aa;
+}
+.archive-ui #online-layer.password-layer .online-pane{max-height:none;align-self:center;margin:auto}
+.archive-ui #online-layer .archive-entry h1{font:400 clamp(29px,3vw,39px)/1.08 var(--watch-ser);letter-spacing:-.03em;color:#3e2818;margin-bottom:8px}
+.archive-ui #online-layer .archive-entry p{font:17px/1.4 var(--watch-ser)}
+.archive-ui #online-layer .archive-entry label{color:inherit;font-weight:600}
+.archive-ui #online-layer .archive-entry input,.archive-ui #app .pass-card input{
+ color-scheme:light;color:#2d1f15;background:#fffcf2;border:1px solid #9a7a4f;border-radius:3px;
+}
+.archive-ui #online-layer .archive-entry [name=code]{letter-spacing:.28em;font:600 19px/1.26 var(--sans)}
+.archive-ui #online-layer .archive-entry button{border:1px solid #a48a61;border-radius:4px;background:#ffeaca40;color:#472e1c;min-height:44px}
+.archive-ui #online-layer .archive-entry button[type=submit],.archive-ui #app .pass-card .primary{color:#fff4db!important;background:#593820!important;border-color:#613d23!important}
+.archive-ui #online-layer .archive-entry button:hover,.archive-ui #app .pass-card button:hover{filter:brightness(1.13)}
+.archive-ui #online-layer .archive-entry :focus-visible{outline:2px solid #754819;outline-offset:3px}
+.archive-ui #online-layer .archive-entry summary{color:#613b21;min-height:42px;padding-block:10px;cursor:pointer}
+.archive-ui #online-layer .archive-entry details{border-color:#9b7856}
+.archive-ui #online-layer #entry-feedback,.archive-ui #online-layer #entry-exit-feedback{color:#78291a}
+.archive-ui #online-layer #entry-exit-feedback:empty{display:none}
+.archive-ui #main.scene-night-shift{height:100%;margin:0;padding:0;display:block}
+.archive-ui #app #main .night-stage{min-height:max(100%,520px);overflow:clip;display:block}
+.archive-ui #app #main .night-stage::before{inset:0;background:linear-gradient(#110a0b22,transparent 39%,#180a0450),var(--watch-surface)}
+.archive-ui #app #main .night-stage::after{inset:40% 0 0;background:radial-gradient(ellipse at 38% 36%,#efb47622,transparent 63%)}
+.archive-ui #app #main .night-room{width:100%;max-width:none;display:block;padding:0;position:static}
+.archive-ui #app .night-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.archive-ui #app #main .night-case{
+ --map-left:75%;--map-top:4%;position:absolute;
+ left:48%;top:67%;width:min(36vw,65.6vh,780px);height:auto;aspect-ratio:1.75;
+ transform:translate(-50%,-50%);margin:0;
+}
+.archive-ui #app #main :is(.night-map,.night-map-shadow){
+ width:45%;aspect-ratio:1.06;transform:rotate(12deg);
+}
+.archive-ui #app .night-map{box-shadow:0 2px 0 #533719,-1px 5px 5px #270f0299;
+ background:repeating-linear-gradient(90deg,transparent 0 16px,#6f573123 16px 17px),repeating-linear-gradient(transparent 0 16px,#6f573126 16px 17px),linear-gradient(110deg,#b38851,#f0d7a3)}
+.archive-ui #app .night-map .walls-inset{width:88%;margin:7% auto}
+.archive-ui #app #main .night-map-shadow{transform:translate(-8px,11px) rotate(12deg);opacity:.84}
+.archive-ui #app #night-envelope{
+ position:absolute;display:block;width:100%;height:100%;inset:0;isolation:isolate;
+ background:none;border:0;border-radius:1px;box-shadow:none;padding:0;
+ transform:rotate(-4deg);transition:transform .28s;
+}
+.archive-ui #app #night-envelope:focus-visible{outline:3px solid #ffdc94;outline-offset:5px}
+.archive-ui #app #night-envelope:hover{transform:rotate(-3deg) translateY(-2%)}
+.archive-ui #night-envelope .night-envelope-shadow{
+ inset:0;aspect-ratio:auto;background:#260e02;opacity:var(--night-shadow-depth);filter:blur(11px);border-radius:8%;
+ transform:translate(-3%,7%) skew(-2deg);
+}
+.archive-ui #night-envelope .night-envelope-paper{
+ height:100%;width:100%;aspect-ratio:auto;transform:none;overflow:hidden;border:0;border-radius:2px;
+ background:linear-gradient(104deg,#996236,#d7a967 48%,#ffe8b1);
+ box-shadow:0 2px #82542f,-2px 4px 3px #29120adb,-4px 7px 8px #2b11099a,inset 0 0 20px #6c381e40;
+}
+.archive-ui #night-envelope .night-envelope-paper::before{
+ inset:0;background:linear-gradient(115deg,#cd9e64,#ffedc1);
+ clip-path:polygon(0 100%,50% 33%,100% 100%);opacity:1;
+}
+.archive-ui #night-envelope .night-envelope-paper::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(96deg,#ffd99540,#ffce7622 60%,transparent);
+ opacity:var(--night-ambient,1);transition:opacity .15s;
+}
+.archive-ui #night-envelope .night-envelope-seam{
+ height:100%;clip-path:polygon(0 0,100% 0,100% 6%,56% 64%,50% 68%,44% 64%,0 8%);
+ background:#7641198c;filter:none;
+}
+.archive-ui #night-envelope .night-envelope-seam::before{
+ inset:0;opacity:1;background:linear-gradient(108deg,#bb9159,#fbdca0 78%,#ffe6b7);
+ clip-path:polygon(0 0,100% 0,100% 4%,58% 60%,51% 65%,46% 64%,0 5%);
+}
+.archive-ui #night-envelope .night-envelope-stamp{
+ z-index:1;display:grid;place-items:center;top:52%;left:50%;width:21%;transform:translate(-50%,-50%) rotate(9deg);
+ border-radius:49% 53% 44% 51%/55% 40% 51% 48%;
+ background:radial-gradient(ellipse at 68% 24%,#d95d37,#8a1f12 49%,#651407 70%,#de683f);
+ box-shadow:1px 2px 1px #34130a,inset -1px 3px 2px #ed9463aa,-2px 6px 5px #4e230899;
+}
+.archive-ui #night-envelope .night-envelope-stamp::before{display:none}
+.archive-ui #night-envelope .night-envelope-stamp svg{width:83%;color:#e58552;filter:drop-shadow(0 1.6px .4px #550c00)}
+.archive-ui #app #night-envelope-address{
+ inset:6% 6% auto;z-index:2;display:block;font:600 clamp(13px,1.12vw,18px)/1.17 var(--watch-ser);
+ color:#462813;overflow-wrap:anywhere;letter-spacing:0;
+}
+.archive-ui #app #night-envelope .night-envelope-caption{
+ position:absolute;inset:73% 4% 2%;padding:0;min-height:0;
+ border:0;background:none;color:#482715;box-shadow:none;
+ font:italic clamp(18px,2.1vw,32px)/1.06 var(--watch-ser);text-wrap:balance;
+}
+.archive-ui #app [data-desk-stage=greeting] #night-envelope .night-envelope-caption{font-size:clamp(15px,1.6vw,24px)}
+.archive-ui #app #main .night-voice{
+ position:absolute;top:clamp(82px,18%,270px);left:3.3%;width:clamp(250px,25.3%,386px);
+ padding:clamp(12px,1.24vw,22px);gap:10px;
+ background:linear-gradient(110deg,#130e0bf2,#22160fdf);
+ border:1px solid #dda66066;box-shadow:0 10px 24px #150b084d;
+}
+.archive-ui #app #main .night-voice .desk-talk{max-height:clamp(98px,28vh,295px);padding:0}
+.archive-ui #app #main .night-voice .desk-line p{font:400 clamp(16px,1.4vw,21px)/1.35 var(--watch-ser);color:#fff2db}
+.archive-ui #app #main .night-voice .message-author{color:#f3cb90}
+.archive-ui #app #main .night-voice .desk-reply button{width:100%;font-size:15px;background:#50311b8c;border:1px solid #efbd7094}
+.archive-ui #app #main .night-voice .desk-reply button:hover{background:#63422c}
+.archive-ui #app #main .night-links{position:absolute;inset:auto 2.4% 2.5%;display:flex;align-items:center;justify-content:flex-start;gap:8px}
+.archive-ui #app #main .night-links button{background:#160f0ad9;color:#fff4e2;border:1px solid #dfc0987a;font:500 14px/1.2 var(--sans);min-height:44px;padding:8px 13px;border-radius:4px}
+.archive-ui #app #main .night-links .player-action-save{margin-left:auto}
+.archive-ui #app #main .night-links button:hover{background:#39241a}
+@media(min-width:751px) and (max-width:1050px){
+ .archive-ui #app #main .night-voice{width:28%;left:1.7%;grid-template-columns:1fr}
+ .archive-ui #app #main .night-voice>img{display:none}
+ .archive-ui #app #main .night-case{left:49%}
+}
+@media(max-width:750px){
+ body.archive-ui{--watch-surface:var(--nw-study,none) 68% center/cover no-repeat}
+ .archive-ui #app #main .night-stage{--room-h:clamp(336px,100svh - 376px,min(63svh,610px));min-height:100%;background:#170e09}
+ .archive-ui #app #main .night-stage::before{height:var(--room-h);background:linear-gradient(transparent 83%,#170e09),var(--watch-surface)}
+ .archive-ui #app #main .night-stage::after{height:calc(var(--room-h) * .55);top:calc(var(--room-h) * .45)}
+ .archive-ui #app #main .night-room{padding:var(--room-h) 14px 14px;display:grid;grid-template:none;grid-auto-flow:row;gap:10px;justify-items:stretch}
+ .archive-ui #app #main .night-voice,.archive-ui #app #main .night-links{grid-area:auto;inset:auto;position:relative;width:100%;margin:0}
+ .archive-ui #app #main .night-voice{grid-template-columns:34px minmax(0,1fr);padding:12px}
+ .archive-ui #app #main .night-voice>img{width:34px;height:40px}
+ .archive-ui #app #main .night-voice .desk-talk{max-height:none}
+ .archive-ui #app #main .night-links{justify-content:center;flex-wrap:wrap}
+ .archive-ui #app #main .night-links button{flex:1 1 auto;padding:7px 9px}
+ .archive-ui #app #main .night-case{
+  top:calc(var(--room-h) * .68);width:min(69vw,calc(var(--room-h) * .78));left:46%;
+ }
+ .archive-ui #app .night-stage .night-reflections{inset-block-start:calc(var(--room-h) * .5)}
+ .archive-ui #app #night-envelope-address{font-size:clamp(12px,3vw,16px);inset:5% 4% auto}
+ .archive-ui #app #night-envelope .night-envelope-caption{font-size:clamp(16px,4.8vw,22px)}
+ .archive-ui #app [data-desk-stage=greeting] #night-envelope .night-envelope-caption{font-size:clamp(14px,4vw,18px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .archive-ui #app #night-envelope,.archive-ui #night-envelope .night-envelope-paper::after{transition:none}
+}
+.archive-ui #app #main:is(.holiday-reduced,.holiday-paused) #night-envelope,.archive-ui #app #main:is(.holiday-reduced,.holiday-paused) .night-envelope-paper::after{transition:none}
+
+.archive-ui #online-layer.password-layer:has(.holiday-rail){
+ padding-top:clamp(84px,11vh,120px);
+}
+.archive-ui #online-layer .holiday-rail{--holiday-rail-height:78px}
+.archive-ui #online-layer .amber-wall-wash{background:none;mix-blend-mode:screen}
+.archive-ui #online-layer.password-layer #connection-message{color:#3a261c}
+.archive-ui #online-layer.password-layer .online-pane:has(#server-login){color:#302116}
+.archive-ui #server-login :is(.login-feedback,.login-reveal){color:inherit!important}
+.archive-ui #server-login :focus-visible{outline-color:#754819}
+@media(max-height:700px) and (max-width:750px){
+ .archive-ui #online-layer.password-layer:has(.holiday-rail){padding-block:79px 10px}
+ .archive-ui #online-layer.password-layer .online-pane{padding:18px}
+}
+
+@media(max-width:750px){
+ body.archive-ui #app #main.scene-card.holiday-scene{padding:80px 12px 14px}
+ body.archive-ui #app #main .pass-card{padding:19px}
+ body.archive-ui #app #main .pass-card h1{font-size:clamp(21px,6.6vw,27px);line-height:1.13;margin:0 0 10px}
+ body.archive-ui #app #main .pass-card .wings{width:24px;height:26px;margin-left:5px}
+ body.archive-ui #app #main .pass-card .opening-guide{margin:0 0 12px;padding:0 0 10px;font-size:15px;line-height:1.3}
+ body.archive-ui #app #login-form{margin:0;padding:0}
+ body.archive-ui #app #login-form label.field{font-size:14px;margin:0 0 10px;gap:6px}
+ body.archive-ui #app #login-form input{margin:0;min-height:44px;font-size:16px}
+ body.archive-ui #app #login-form button{padding:7px 10px;min-height:44px;font-size:14px;margin-top:3px}
+ body.archive-ui #app #login-feedback{margin:8px 0 0;padding:7px 10px;font-size:14px}
+}
+@media(max-width:380px) and (max-height:640px){
+ .archive-ui #online-layer.password-layer .online-pane{padding:15px}
+ .archive-ui #online-layer.password-layer .archive-entry h1{font-size:25px}
+ .archive-ui #online-layer.password-layer .archive-entry p{font-size:16px;line-height:1.27}
+ .archive-ui #online-layer.password-layer .archive-entry .archive-entry-help{margin:0}
+ .archive-ui #online-layer.password-layer :is(.archive-entry,.archive-entry fieldset){gap:7px}
+}

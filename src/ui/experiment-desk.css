@@ -1,0 +1,127 @@
+/* One scrolling sheet even on a short screen. The table and receipt take their full natural height. */
+#app #attachment-panel:is([data-workspace="portal-workspace"],[data-workspace="logic-lab"])>.attachment-body{
+ display:block;overflow:auto;min-height:0;padding:0;scrollbar-gutter:auto
+}
+#app .experiment-desk{
+ --ex-ink:#332d22;--ex-line:#bca77f;--ex-jade:#224b48;--ex-paper:#fbf3e1;
+ display:block;position:relative;min-width:0;height:auto;max-height:none;overflow:visible;
+ padding:clamp(14px,1.8vw,25px);overflow-anchor:none;color:var(--ex-ink);
+ font:16px/1.42 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ overflow-wrap:anywhere;letter-spacing:normal
+}
+#app .experiment-desk :is(h2,h3,p,aside,form,pre,dl,nav,header,section){margin:0;padding:0;min-width:0;height:auto;max-height:none;line-height:1.42;color:inherit}
+#app .experiment-desk :is(h2,h3){font:600 clamp(21px,1.7vw,26px)/1.18 Georgia,serif}
+#app .experiment-desk h3{font-size:clamp(19px,1.55vw,23px)}
+#app .experiment-desk p{font-size:15px;margin-block:8px;max-width:none}
+#app .experiment-desk button,#app .experiment-desk .ex-switch{
+ box-sizing:border-box;cursor:pointer;min-height:44px;min-width:0;max-width:100%;height:auto;width:auto;
+ padding:7px 12px;color:var(--ex-ink);background:#f8efd9;border:1px solid #aa936b;border-radius:4px;
+ box-shadow:none;text-transform:none;text-align:center;text-decoration:none;
+ font:500 14px/1.27 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ margin:0;white-space:normal;overflow-wrap:anywhere;touch-action:manipulation
+}
+#app .experiment-desk button:is(:hover:enabled,[aria-pressed=true],[aria-current=step]){background:#e5d4ac;border-color:#785629}
+#app .experiment-desk button:is([aria-pressed=true],[aria-current=step]){box-shadow:inset 0 0 0 1px #684a21}
+#app .experiment-desk button:disabled{opacity:.57;cursor:default}
+#app .experiment-desk button.primary{font-weight:650;background:#e5bd7f;border-color:#926631;color:#332717}
+#app .experiment-desk button.primary:hover:enabled{background:#f2d398}
+#app .experiment-desk :is(button,input,summary):focus-visible{outline:3px solid #007275;outline-offset:2px}
+#app .experiment-desk [hidden]{display:none!important}
+#app .experiment-desk :is(.ex-heading,.ex-tools,nav){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#app .experiment-desk .ex-heading{justify-content:space-between;margin-bottom:15px}
+#app .experiment-desk .ex-tools:not(:empty){margin-top:11px}
+#app .experiment-desk .ex-tools>.primary{margin-inline-start:auto}
+#app .experiment-desk :is(.ex-pair,.ex-columns){display:grid;align-items:start;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#app .experiment-desk .ex-columns{grid-template-columns:minmax(275px,.83fr) minmax(0,1.7fr)}
+#app .experiment-desk .ex-columns>*{min-width:0}
+#app .experiment-desk .ex-paper{background:linear-gradient(112deg,#fff8e9,#efe1c3);border:1px solid var(--ex-line);border-radius:4px;padding:17px;box-shadow:0 3px 4px #47331514,inset 0 0 0 4px #fff9eb66}
+#app .experiment-desk .ex-paper h3{margin:4px 0 10px}
+#app .experiment-desk .ex-order{font:18px/1.42 Georgia,serif}
+#app .experiment-desk .ex-tag{display:block;color:#70532e;font:650 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.085em;text-transform:uppercase}
+#app .experiment-desk .ex-note{padding:10px 15px;border-left:3px solid #917042;margin-bottom:12px;background:#fff8e990}
+#app .experiment-desk .ex-note p{font:17px/1.38 Georgia,serif;margin:3px 0}
+#app .experiment-desk .ex-stamp{color:#234f42;font-weight:650}
+#app .experiment-desk :is(details,.ex-previous,.ex-help){border-top:1px solid var(--ex-line);padding-top:8px;margin:12px 0 0}
+#app .experiment-desk summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:600;line-height:1.35}
+#app .experiment-desk details :is(dt,dd){margin:5px 0}
+#app .experiment-desk dt{font-weight:bold}
+#app .experiment-desk #portal-content{padding:12px 15px;background:#fffbef;margin:12px 0;border:1px solid var(--ex-line);min-height:96px}
+#app .experiment-desk pre{font:14px/1.45 var(--mono,monospace);white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+#app .experiment-desk form .field{display:grid;gap:6px;margin:10px 0;min-width:0}
+#app .experiment-desk input[type=text]{box-sizing:border-box;font:17px/1.4 var(--mono,monospace);border:1px solid #998465;border-radius:4px;padding:9px 11px;background:#fffaf0;margin:0;min-width:0;max-width:100%;width:100%;color:#302619}
+#app .experiment-desk input#formula-input{font-size:21px}
+#app .experiment-desk .ex-field{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;gap:10px;margin-top:8px;border-color:#bca98a;background:#fffbef}
+#app .experiment-desk .ex-field b{text-align:right;max-width:56%}
+#app .experiment-desk .ex-field:is([aria-pressed=true],.ex-linked){color:#173e35;background:#d9e6d1;border-color:#416657;box-shadow:inset 4px 0 0 #416657;opacity:1}
+#app .experiment-desk #legacy-form{display:block;position:static;background:none;min-height:0;overflow:visible}
+#app .experiment-desk #legacy-form>.nw-print{display:none}
+#app .experiment-desk .ex-board{padding:12px 17px;border-radius:5px;border:1px solid #ac8b54;color:#fff4d8;box-shadow:inset 0 0 0 4px #203839,inset 0 0 0 5px #b3916259,0 4px 8px #392a1621;background:repeating-linear-gradient(90deg,transparent 0 22px,#ffffff07 22px 23px),repeating-linear-gradient(transparent 0 22px,#ffffff07 22px 23px),#203e40}
+#app .experiment-desk .ex-board p{margin:3px 0;font-size:14px}
+#app .experiment-desk .ex-board p:first-child{font:18px Georgia,serif;color:#ffdfaa}
+#app .experiment-desk .ex-circuit{display:grid;grid-template-columns:43% 57%;align-items:stretch;margin-top:10px}
+#app .experiment-desk .ex-inputs{display:grid;grid-template-rows:repeat(3,minmax(46px,1fr));gap:7px;min-width:0}
+#app .experiment-desk .ex-board .ex-switch{display:flex;align-items:center;gap:7px;background:#314f50;border-color:#9caa93;color:#fff4d8;text-align:left;padding:7px 9px;width:100%}
+#app .experiment-desk .ex-switch b{margin-left:auto}
+#app .experiment-desk .ex-switch input{width:17px;height:17px;margin:0;flex:none;accent-color:#cfe7bc}
+#app .experiment-desk .ex-board .ex-switch:is([aria-pressed=true],:has(:checked),:hover){border-color:#ffdc91;background:#45625c;box-shadow:inset 0 0 0 1px #e6ca8a}
+#app .experiment-desk .ex-board .ex-switch:focus-within{outline:3px solid #ffe498;outline-offset:2px}
+#app .experiment-desk .ex-circuit svg{width:100%;height:100%;min-height:161px;display:block}
+#app .experiment-desk .ex-circuit path{fill:none;stroke:#9cb7ae;stroke-width:2;stroke-dasharray:6 4}
+#app .experiment-desk .ex-circuit .ex-on{stroke:#ffe09f;stroke-dasharray:none}
+#app .experiment-desk .ex-circuit :is(rect,circle){fill:#253d3e;stroke:#b4c6bf;stroke-width:1.5}
+#app .experiment-desk .ex-circuit rect.ex-on{fill:#4a665a}
+#app .experiment-desk .ex-circuit text{fill:#fff4d8;text-anchor:middle;font:650 16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#app .experiment-desk .ex-heading nav span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 12px;color:#625136;font:500 14px/1.27 var(--sans)}
+#app .experiment-desk .ex-heading nav [aria-current=step]{color:var(--ex-ink);font-weight:700;box-shadow:inset 0 -2px #845f36}
+#app .experiment-desk .ex-verified summary{color:#234f42}
+#app .experiment-desk div.ex-field{padding:7px 12px;border:1px solid #bca98a;border-radius:4px;font-size:14px}
+#app .experiment-desk .ex-verdict{display:flex;align-items:stretch;text-align:center;gap:7px;margin:8px 0}
+#app .experiment-desk .ex-verdict>div{flex:1;background:#fff6e3;border:1px solid var(--ex-line);padding:8px 4px;font-size:14px}
+#app .experiment-desk .ex-verdict b{display:block;color:#234843;font:600 19px/1.4 Georgia,serif}
+#app .experiment-desk #legacy-output{display:block;position:static;font:inherit;background:transparent;margin-top:13px}
+#app .experiment-desk .ex-previous p{font-size:14px;margin:4px 0}
+#app .experiment-desk .ex-formula{font:600 20px/1.4 var(--mono,monospace);overflow-wrap:anywhere}
+#app .experiment-desk .ex-tokens button{flex-grow:1;padding-inline:9px}
+#app .experiment-desk #truth-output{position:static;display:block;overflow:visible;height:auto;max-height:none}
+#app .experiment-desk #truth-output table.truth-table{display:table;position:static;table-layout:auto;border-collapse:collapse;width:100%;height:auto;max-height:none;margin:8px 0 14px;min-width:0;color:var(--ex-ink);background:transparent}
+#app .experiment-desk #truth-output :is(th,td){position:static;height:auto;padding:6px 3px;white-space:normal;text-align:center;font:14px/1.28 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:inherit;background:transparent;border:0;border-bottom:1px solid #c5b28a}
+#app .experiment-desk #truth-output th{font-weight:650}
+#app .experiment-desk #truth-output .ex-own{background:#ead2a3}
+#app .experiment-desk #truth-output .ex-bad{color:#872d16}
+#app .experiment-desk #truth-output caption{position:static;display:table-caption;margin-bottom:7px;text-align:left;color:#594427;text-transform:none;letter-spacing:normal;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#app .experiment-desk .case-finished{display:block;position:static;background:#e2e7d4;border:1px solid #91a082;padding:13px 15px;margin-top:14px}
+#app .experiment-desk .case-finished p{font:16px/1.45 Georgia,serif}
+#app .experiment-desk .feedback:not([hidden]){display:block;white-space:pre-wrap;padding:10px 15px;margin:10px 0;background:#ffe8d1;color:#752815;border-left:3px solid #a85830}
+@media(min-width:1100px) and (max-height:820px){
+ #app .experiment-desk{padding-block:14px}
+ #app .experiment-desk .ex-heading{margin-bottom:10px}
+ #app .experiment-desk #truth-output :is(th,td){padding-block:5px}
+ #app .experiment-desk #experiment-receipt{padding-block:9px}
+ #app .experiment-desk #experiment-receipt .ex-note{padding-block:7px}
+}
+@media(max-width:930px){
+ #app .experiment-desk .ex-columns{grid-template-columns:minmax(0,1fr)}
+ #app .experiment-desk .ex-paper{padding:14px}
+}
+@media(max-width:645px){
+ #app .experiment-desk{padding:11px;font-size:15px}
+ #app .experiment-desk .ex-pair{grid-template-columns:minmax(0,1fr);gap:10px}
+ #app .experiment-desk .ex-heading nav{width:100%;gap:4px}
+ #app .experiment-desk .ex-heading nav :is(button,span){flex:1;font-size:13px;padding:6px 4px}
+ #app .experiment-desk .ex-board{padding:11px}
+ #app .experiment-desk .ex-board .ex-switch{font-size:13px;gap:4px;padding:5px;flex-wrap:wrap}
+ #app .experiment-desk .ex-board .ex-switch input{width:14px;height:14px}
+ #app .experiment-desk .ex-board .ex-switch b{margin-left:0}
+ #app .experiment-desk .ex-circuit{grid-template-columns:46% 54%}
+ #app .experiment-desk .ex-circuit text{font-size:20px;transform:scale(1,.68)}
+ #app .experiment-desk #truth-output :is(th,td){padding:7px 1px;font-size:12px}
+ #app .experiment-desk .ex-verdict>div{font-size:13px}
+ #app .experiment-desk .ex-verdict b{font-size:16px}
+ #app .experiment-desk .ex-tools>.primary{width:100%}
+ #app .experiment-desk .ex-order{font-size:16px}
+}
+@media(max-width:365px){
+ #app .experiment-desk #truth-output :is(th,td){font-size:11px}
+ #app .experiment-desk .ex-heading nav :is(button,span){flex-basis:45%}
+ #app .experiment-desk .ex-circuit text{font-size:19px;transform:scale(1,.63)}
+}

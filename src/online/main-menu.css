@@ -1,0 +1,100 @@
+.archive-ui.password-page .archive-home { max-height: none; }
+.archive-ui .archive-home .home-logout { justify-self: stretch; }
+
+.archive-ui .home-run-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.archive-ui .home-run-info { min-width: 0; }
+.archive-ui .home-run-row > .home-run-info:only-child { grid-column: 1 / -1; }
+.archive-ui .home-run-heading,
+.archive-ui .home-run-detail {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.archive-ui .home-run-heading { font-weight: 650; }
+.archive-ui .home-run-detail {
+  margin-top: 3px;
+  color: var(--archive-muted);
+  font-size: 13px;
+}
+.archive-ui .archive-home .home-run-name {
+  width: auto;
+  margin-top: 5px;
+}
+.archive-ui .home-run-description { overflow-wrap: anywhere; }
+.archive-ui .archive-home .home-run-remove {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  text-align: center;
+  font-size: 24px;
+}
+
+.archive-ui :is(.home-remove-confirm,.home-name-confirm) {
+  box-sizing: border-box;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+}
+
+.archive-ui :is(.home-remove-confirm,.home-name-confirm)::backdrop { background: #080c14b8; }
+.archive-ui .home-remove-confirm p + p { margin-top: 6px; }
+.archive-ui .home-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.archive-ui .home-confirm-actions button { margin: 0; }
+.archive-ui .archive-home .home-danger {
+  border-color: #b3867b;
+  background: #452c30;
+  color: #ffe4dc;
+}
+
+.archive-ui .archive-home .home-name-form { gap: 8px; }
+.archive-ui .home-name-form input {
+  min-width: 0;
+  border-color: #758195;
+  background: #101620;
+  color: var(--archive-text);
+}
+.archive-ui .home-name-form input[aria-invalid=true] { border-color: #f0a68d; }
+
+.archive-ui .home-removal-notice {
+  pointer-events: none;
+  animation: show-removal-notice 140ms ease-out backwards, hide-removal-notice 250ms ease 3140ms forwards;
+}
+@keyframes show-removal-notice {
+  from { opacity: 0; }
+}
+@keyframes hide-removal-notice {
+  to { opacity: 0; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .archive-ui .home-removal-notice { animation: hide-removal-notice 0s 3s forwards; }
+}
+
+.archive-ui .archive-home .home-manage {
+  min-width: 0;
+  padding: 0;
+  color: inherit;
+  border-block: 1px solid #dcb78255;
+}
+.archive-ui .archive-home .home-manage summary {
+  padding: 13px 4px;
+  min-height: 46px;
+  font: 500 15px/1.35 var(--sans);
+  color: inherit;
+  cursor: pointer;
+}
+.archive-ui .archive-home .home-manage summary:focus-visible {
+  outline: 2px solid #ffd894;
+  outline-offset: 3px;
+}
+.archive-ui .archive-home .home-manage > :not(summary) { margin-block: 7px 13px; }
+.archive-ui .archive-home .home-manage > button { width: 100%; }
